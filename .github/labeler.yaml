@@ -1,0 +1,19 @@
+github:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**/*"
+
+wip:
+  - changed-files:
+      - any-glob-to-any-file: "**/*"
+
+course:
+  - changed-files:
+      - any-glob-to-any-file: "course/**/*"
+
+project:
+  - changed-files:
+      - any-glob-to-any-file: "project/**/*"
+
+exercises:
+  - changed-files:
+      - any-glob-to-any-file: "exercises/**/*"

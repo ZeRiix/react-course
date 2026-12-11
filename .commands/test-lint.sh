@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+GREEN='\033[32m'
+RESET='\033[0m'
+
+set -euo pipefail
+
+duplojs-oxlint --quiet --config oxlint.config.ts
+
+printf "\n${GREEN}course${RESET}\n"
+pnpm --filter @course test:lint

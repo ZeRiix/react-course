@@ -1,0 +1,10 @@
+# pnpm-workspace.yaml
+packages:
+  - "project"
+  - "course"
+  - "exercises/*"
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  playwright-chromium: false
+nodeLinker: hoisted
