@@ -124,3 +124,14 @@ index dd5f8e5..baa3c11 100644
  import type { SlideRoute } from '@slidev/types'
  import type { DirectiveBinding, InjectionKey } from 'vue'
  import { configs } from './env'
+diff --git a/node_modules/@slidev/client/pages/presenter.vue b/node_modules/@slidev/client/pages/presenter.vue
+--- a/node_modules/@slidev/client/pages/presenter.vue
++++ b/node_modules/@slidev/client/pages/presenter.vue
+@@ -422,6 +422,7 @@ onMounted(() => {
+   <Goto />
+   <QuickOverview />
+   <ContextMenu />
++  <div id="twoslash-container" />
+ </template>
+ 
+ <style scoped>

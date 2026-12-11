@@ -8,10 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/download-artifact@v8
-        with:
-          name: build
-          path: .
       - uses: actions/setup-node@v7
         with:
           cache: 'pnpm'
@@ -24,10 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
-      - uses: actions/download-artifact@v8
-        with:
-          name: build
-          path: .
       - uses: actions/setup-node@v7
         with:
           cache: 'pnpm'

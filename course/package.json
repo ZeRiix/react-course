@@ -9,16 +9,16 @@
         "export": "slidev export",
         "test:types": "./.commands/test-types.sh",
         "test:lint": "./.commands/test-lint.sh",
-        "postinstall": "patch-package"
+        "postinstall": "cd .. && patch-package --patch-dir course/patches --error-on-fail"
     },
     "dependencies": {
         "@duplojs/lang": "0.1.0-beta.11",
-        "@slidev/cli": "52.19.1",
+        "@slidev/cli": "53.2.1",
         "slidev-theme-neversink": "0.4.1",
         "vue": "3.5.43"
     },
     "devDependencies": {
-        "@slidev/types": "52.19.1",
+        "@slidev/types": "53.2.1",
         "@types/web": "0.0.357",
         "@vue/tsconfig": "0.9.1",
         "patch-package": "8.0.1",

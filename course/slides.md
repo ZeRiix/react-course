@@ -1,4 +1,6 @@
 ---
+src: ./chapters/00-introduction/slides.md
+chapter: 00-introduction
 theme: neversink
 base: ./
 aspectRatio: 16/9
