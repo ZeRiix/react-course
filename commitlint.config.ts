@@ -4,6 +4,7 @@ const scopes = [
 	"course",
 	"exercises",
 	"project",
+	"origin",
 ];
 
 const scopePattern = scopes.join("|");
