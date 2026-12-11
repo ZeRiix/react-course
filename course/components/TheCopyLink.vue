@@ -24,7 +24,7 @@ async function copy() {
 	}, STATUS_DURATION_MS);
 }
 
-onBeforeUnmount(() => clearTimeout(timer));
+onBeforeUnmount(() => void clearTimeout(timer));
 </script>
 
 <template>
