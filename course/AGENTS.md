@@ -1,0 +1,244 @@
+# Project instructions
+
+## General principles
+
+This repository contains a React course, its Slidev presentation, independent exercises and a final project.
+
+Prioritize source code readability, maintainability, consistency and pedagogical quality over implementation speed, code brevity or minimizing the number of generated lines.
+
+Working code is not sufficient. The implementation must remain understandable and maintainable by a human developer.
+
+Follow existing project conventions before introducing new ones.
+
+## Language
+
+- Write source code in English.
+- Use English identifiers, filenames, technical comments, example data and internal configuration values.
+- Write student-facing explanations, slide content, exercise instructions and presentation notes in French.
+- Do not translate technical identifiers or established programming terminology unnecessarily.
+
+## Code quality
+
+Write code intended to be read and maintained by humans, not compressed code intended for a bundler.
+
+- Use meaningful and explicit identifiers.
+- Avoid unnecessary intermediate variables.
+- Separate distinct operations with blank lines.
+- Keep related operations together.
+- Prefer straightforward control flow.
+- Expand complex expressions across multiple lines.
+- Avoid nested ternary expressions and unnecessarily condensed conditions.
+- Format multiple generic parameters on separate lines.
+- Format complex function arguments and callbacks across multiple lines.
+- Respect the existing indentation and formatting conventions.
+- Do not use single-line JSON configurations.
+- Do not compress HTML, Vue templates, CSS or TypeScript to save space.
+- Do not introduce abstractions unless they solve an actual problem.
+
+For example, prefer:
+
+```typescript
+if (
+    product.isAvailable
+    && product.price > 0
+    && selectedCategory === product.category
+) {
+    displayProduct(product);
+}
+```
+
+Over a dense equivalent that is harder to inspect.
+
+Prefer explicit, readable formatting for generic declarations:
+
+```typescript
+function createResource<
+    Data,
+    ErrorType,
+>(
+    loader: () => Promise<Data>,
+    onError: (error: ErrorType) => void,
+) {
+    // Implementation
+}
+```
+
+These examples illustrate readability expectations. Existing project lint rules remain authoritative regarding exact formatting.
+
+Apply the same quality requirements to educational code examples displayed in the presentation.
+
+## Project architecture
+
+- Preserve the existing pnpm monorepo.
+- Use pnpm consistently in commands, documentation, scripts and exercise instructions.
+- Do not introduce another package manager.
+- Respect the responsibilities of existing packages.
+- Keep exercises independently executable and detachable where required.
+- Do not modify unrelated files.
+- Do not modify lint configurations or shared infrastructure unless explicitly requested.
+- Do not introduce dependencies when existing tools are sufficient.
+
+## Slidev architecture
+
+Before implementing a slide, inspect the existing layouts, components, composables and styles.
+
+Prefer composition over custom implementation.
+
+A Markdown slide should primarily describe its content and structure. It should not contain a large amount of implementation code.
+
+Use, in order of preference:
+
+1. Existing Slidev features.
+2. Existing project layouts.
+3. Existing project components and CSS classes.
+4. Chapter-specific partial components.
+5. New reusable layouts or components when genuinely useful.
+
+Creating a dedicated layout is acceptable when it provides a cleaner solution than embedding complex markup in a slide.
+
+Place chapter-specific components and assets in their corresponding chapter directories.
+
+Keep reusable presentation infrastructure outside individual chapters.
+
+Do not duplicate a visual representation that is used by multiple slides. Reuse the same component or asset to preserve consistency.
+
+## CSS and visual consistency
+
+The existing theme is the source of truth for the visual identity.
+
+Inspect the following files before writing styles:
+
+- `course/styles/tokens.css`
+- `course/styles/layouts.css`
+- `course/styles/components.css`
+
+Reuse existing classes and CSS custom properties.
+
+Do not recreate colors, typography, spacing, borders or other design properties already defined by the theme.
+
+Do not create a secondary theme inside a chapter.
+
+Add CSS only for requirements not already covered by the existing styles.
+
+- Keep selectors understandable and appropriately namespaced.
+- Avoid contradictory rules and unnecessary overrides.
+- Avoid excessive specificity.
+- Avoid `!important` as a workaround for poor composition.
+- Externalize component styles.
+- Do not use scoped styles.
+- Use CSS transitions and animations when they improve comprehension.
+- Avoid redundant declarations and duplicated visual implementations.
+
+Do not impose an arbitrary CSS line limit. Instead, ensure that every new rule has a legitimate purpose.
+
+## Visual direction
+
+The presentation should remain sober, lightweight and technically oriented.
+
+Use the existing Excel and VBA courses as references for composition and information density:
+
+- https://zeriix.github.io/slidev-excel-course/
+- https://zeriix.github.io/slidev-vba-course/
+
+The design supports the educational content rather than competing with it.
+
+Prefer:
+
+- Clear visual hierarchy.
+- Generous, consistent spacing.
+- Legible typography.
+- Balanced compositions.
+- Simple diagrams.
+- Meaningful color associations.
+- Subtle visual transitions.
+- Large, readable code examples.
+
+Avoid:
+
+- Systematic use of cards and bordered containers.
+- Decorative elements without pedagogical value.
+- Repetition of the same visual composition across unrelated concepts.
+- Excessively dense code.
+- Unnecessary titles, subtitles and labels.
+- Large unused areas caused by poor layout composition.
+- Repeating the word React when the context already makes it obvious.
+
+A simple slide containing an illustration and a few explanations can be preferable to a complex custom layout.
+
+Use native syntax highlighting for code. Use TwoSlash when type information provides pedagogical value.
+
+Do not manually recreate syntax highlighting with individual styled spans.
+
+## Interactive illustrations
+
+Interactive illustrations must explain a concept or demonstrate a behavior.
+
+Use simple wireframes and abstract representations when realistic interfaces do not provide additional educational value.
+
+Keep the visual language consistent across interaction states.
+
+Transitions should be smooth, restrained and meaningful.
+
+When displaying component boundaries or nested structures:
+
+- Preserve the relationship between the original and transformed representations.
+- Reserve enough space for outlines and labels.
+- Prevent overlapping labels and borders.
+- Use spacing and visual differentiation to communicate hierarchy.
+
+Support reversible interactions and navigation through presentation steps.
+
+Avoid introducing complex animation libraries for effects achievable with Vue, CSS, SVG or native Slidev features.
+
+## Presentation notes
+
+Every slide must contain presentation notes using the native Slidev HTML comment syntax.
+
+These notes are intended primarily for students revising independently.
+
+They complement the visible slide and are not a transcription of the teacher's speech.
+
+Prefer concise definitions, explanations, lists, practical advice and important distinctions.
+
+Do not unnecessarily repeat information already visible on the slide.
+
+Include relevant documentation links when useful.
+
+## Pedagogical progression
+
+Introduce concepts when they become necessary to solve a problem.
+
+Do not introduce later concepts merely to provide an overview of available technologies.
+
+Use TypeScript and TSX for React programming examples.
+
+Maintain continuity between explanations, illustrations, demonstrations and exercises.
+
+Do not introduce architectural requirements before they have been taught.
+
+Respect the requested scope and duration of exercises.
+
+## Implementation and validation
+
+Implement only the requested slides or resources.
+
+Do not continue to subsequent slides without authorization.
+
+Before considering a task complete:
+
+1. Review the source code for readability and consistency.
+2. Check whether existing components, classes or tokens could replace newly written code.
+3. Inspect the actual rendered slide in a browser.
+4. Inspect every interactive state.
+5. Check code readability at presentation scale.
+6. Verify spacing, alignment, borders, labels, contrast and clipping.
+7. Verify that presentation notes are present.
+8. Execute the relevant type, lint and build checks.
+
+A successful build does not constitute visual validation.
+
+Correct visible defects before delivering the implementation.
+
+Report any verification that could not be performed.
+
+Do not make unsolicited architectural changes or start unrelated improvements.

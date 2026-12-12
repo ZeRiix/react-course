@@ -2,9 +2,9 @@
 layout: ReactCoverLayout
 kicker: Développement web
 title: React
-subtitle: Construire des interfaces interactives
-eyebrow: Cours React
+subtitle: Concevoir des applications web réactives et maintenables
+eyebrow: React & TypeScript
+footerNote: Architecture, composition et réactivité
 institution: ESGI
-footerNote: Cours React
 trainer: William FLORENTIN
 ---

@@ -17,7 +17,15 @@ const url = useSlideAsset(() => props.href);
 		:href="url"
 		download
 	>
-		<span class="course-download__icon">↓</span>
+		<svg
+			class="course-action__icon"
+			viewBox="0 0 24 24"
+			aria-hidden="true"
+		>
+			<path d="M12 3v12m-4-4 4 4 4-4" />
+
+			<path d="M5 17v3h14v-3" />
+		</svg>
 
 		<span>{{ label }}</span>
 	</a>
