@@ -1,0 +1,41 @@
+.intro-compare {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 11px;
+  --slidev-code-padding: 4px 10px 6px;
+  height: 100%;
+  gap: 20px;
+  align-items: stretch;
+
+  section {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  h2 {
+    margin-bottom: 4px;
+    color: var(--color-primary);
+    font-size: 0.88rem;
+  }
+
+  section > p {
+    margin: 0 0 7px;
+    color: var(--color-border);
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .code-window + .code-window {
+    flex: 1;
+    margin-top: 8px;
+  }
+
+  .code-window__bar {
+    min-height: 20px;
+    padding: 3px 10px;
+  }
+
+  .code-window__filename {
+    font-size: 0.57rem;
+  }
+}

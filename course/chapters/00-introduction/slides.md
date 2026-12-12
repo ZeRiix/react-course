@@ -11,7 +11,9 @@ trainer: William FLORENTIN
 
 <!--
 **Tips:**
-- Créé chez Facebook et publié en open source en 2013, React est une bibliothèque de construction d'interfaces.
+- React est une bibliothèque de construction d'interfaces par composition de composants.
+- Créé chez Facebook, il est publié en open source en 2013.
+- Les hooks apparaissent en 2019 avec React 16.8.
 -->
 
 ---
@@ -106,11 +108,7 @@ import DomDiagram from './components/DomDiagram.vue'
 </DomDiagram>
 
 <!--
-Le navigateur construit en mémoire le DOM, une représentation vivante du document sous forme d'arbre. Les balises deviennent des nœuds éléments et leur contenu peut devenir des nœuds textuels.
-
-Les API DOM permettent à JavaScript de lire et modifier cet arbre sans modifier le fichier HTML initial. Le DOM décrit la structure du document ; CSS détermine sa présentation visuelle.
-
-[MDN — Introduction au DOM](https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model/Introduction)
+- [Documentation MDN sur le DOM](https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model/Introduction)
 -->
 
 ---
@@ -122,7 +120,6 @@ variant: dark
 
 <script setup>
 import CodeWindow from '../../components/CodeWindow.vue'
-import './assets/chapter.css'
 </script>
 
 <div class="course-code-compare-grid intro-compare">
@@ -203,11 +200,3 @@ createRoot(document.getElementById("root")!)
 </CodeWindow>
 </section>
 </div>
-
-<!--
-L'approche impérative décrit les opérations à effectuer sur le DOM ; l'approche déclarative décrit la structure souhaitée à partir des données. Dans les deux cas, la liste est construite à partir du tableau de produits.
-
-En TSX, `map` transforme chaque produit en élément. La `key` aide React à identifier chaque élément de la liste. `createRoot` crée une racine dans le conteneur HTML et `render` y affiche l'application. Les assertions `!` supposent que les éléments ciblés existent dans le HTML.
-
-La construction dépend des données, mais ces exemples ne réagissent pas encore à leur modification. La programmation déclarative ne se limite pas à React ; les approches impérative et déclarative peuvent coexister dans une application.
--->

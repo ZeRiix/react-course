@@ -4,5 +4,5 @@
     "types": ["web", "vite/client"],
     "paths": { "@/*": ["./*"] }
   },
-  "include": ["components/**/*.vue", "composables/**/*.ts", "layouts/**/*.vue", "chapters/**/*.vue", "global-bottom.vue"]
+  "include": ["components/**/*.vue", "composables/**/*.ts", "styles/**/*.ts", "layouts/**/*.vue", "chapters/**/*.vue", "global-bottom.vue"]
 }

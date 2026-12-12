@@ -16,6 +16,10 @@ Follow existing project conventions before introducing new ones.
 - Use English identifiers, filenames, technical comments, example data and internal configuration values.
 - Write student-facing explanations, slide content, exercise instructions and presentation notes in French.
 - Do not translate technical identifiers or established programming terminology unnecessarily.
+- Write natural, concise and direct French. Remove filler and repetition.
+- Use simple hyphens for lists. Avoid unnecessary semicolons and long typographic dashes.
+- Keep simple information short and retain English technical terms when appropriate.
+- Apply concision to educational writing, not source code formatting.
 
 ## Code quality
 
@@ -82,7 +86,7 @@ Apply the same quality requirements to educational code examples displayed in th
 
 Before implementing a slide, inspect the existing layouts, components, composables and styles.
 
-Prefer composition over custom implementation.
+Identify needs that can be met through composition and those that require a new implementation. Do not recreate existing features or add custom CSS for compositions already supported by available resources.
 
 A Markdown slide should primarily describe its content and structure. It should not contain a large amount of implementation code.
 
@@ -109,8 +113,8 @@ The existing theme is the source of truth for the visual identity.
 Inspect the following files before writing styles:
 
 - `course/styles/tokens.css`
-- `course/styles/layouts.css`
-- `course/styles/components.css`
+- `course/styles/layouts.scss`
+- `course/styles/components.scss`
 
 Reuse existing classes and CSS custom properties.
 
@@ -124,8 +128,13 @@ Add CSS only for requirements not already covered by the existing styles.
 - Avoid contradictory rules and unnecessary overrides.
 - Avoid excessive specificity.
 - Avoid `!important` as a workaround for poor composition.
-- Externalize component styles.
-- Do not use scoped styles.
+- Scoped styles are allowed for chapter-specific partial components when encapsulation simplifies maintenance.
+- Shared styles and styles directly related to a chapter's composition may be placed in its assets.
+- Load global styles through `course/styles/index.ts`: tokens first, then layout and component styles, followed by chapter styles. Slidev discovers this entry automatically.
+- Place chapter-wide CSS or SCSS in `chapters/<chapter>/`. Vite eagerly loads these files in path order through the central entry, including files in nested asset directories. Keep their selectors chapter-specific and do not rely on ordering between chapters.
+- Do not import styles from slides or components. Component-specific `scoped` styles may remain in their Vue components.
+- Avoid duplicate declarations and reuse existing theme classes and tokens before adding styles.
+- CSS and SCSS are allowed. Use SCSS when its features improve readability and maintenance.
 - Use CSS transitions and animations when they improve comprehension.
 - Avoid redundant declarations and duplicated visual implementations.
 
@@ -192,17 +201,13 @@ Avoid introducing complex animation libraries for effects achievable with Vue, C
 
 ## Presentation notes
 
-Every slide must contain presentation notes using the native Slidev HTML comment syntax.
+Presentation notes are optional and use the native Slidev HTML comment syntax. They complement the visible slide for students revising independently. Omit notes when there is no useful complementary information.
 
-These notes are intended primarily for students revising independently.
+Include information only when it provides useful knowledge not sufficiently expressed on the slide. Relevant content includes complementary definitions, historical context, important technical details, practical advice, specific pitfalls, answers to pertinent student questions and official documentation links.
 
-They complement the visible slide and are not a transcription of the teacher's speech.
+Exclude paraphrases, line-by-line explanations, descriptions of self-explanatory code, routine reminders of programming fundamentals, course proceedings, the instructor's teaching intentions and information added merely to fill the notes. Students have already studied programming and web development; do not systematically reteach JavaScript, TypeScript, HTML or CSS fundamentals.
 
-Prefer concise definitions, explanations, lists, practical advice and important distinctions.
-
-Do not unnecessarily repeat information already visible on the slide.
-
-Include relevant documentation links when useful.
+Prefer short, self-contained and actionable information. Use short lists and categories such as Tips, Définitions, Attention or Documentation when useful. Do not create artificial categories or impose a minimum amount of information.
 
 ## Pedagogical progression
 
@@ -224,21 +229,12 @@ Implement only the requested slides or resources.
 
 Do not continue to subsequent slides without authorization.
 
-Before considering a task complete:
+Adapt verification to the nature and complexity of the change. Review source readability and consistency, and check whether existing resources can replace new code.
 
-1. Review the source code for readability and consistency.
-2. Check whether existing components, classes or tokens could replace newly written code.
-3. Inspect the actual rendered slide in a browser.
-4. Inspect every interactive state.
-5. Check code readability at presentation scale.
-6. Verify spacing, alignment, borders, labels, contrast and clipping.
-7. Verify that presentation notes are present.
-8. Execute the relevant type, lint and build checks.
+For a simple slide composed exclusively from existing layouts and components, review its composition, frontmatter and properties. Do not systematically start Slidev, run Playwright or produce screenshots.
 
-A successful build does not constitute visual validation.
+For a new illustration, interaction, animation or complex visual composition, perform targeted visual checks when needed. Check significant states, presentation-scale readability and visible defects. Group checks in one session and avoid repeated screenshots without significant changes. A successful build does not constitute visual validation.
 
-Correct visible defects before delivering the implementation.
-
-Report any verification that could not be performed.
+Run only technical checks relevant to the modified files, grouped at the end of the task. Do not repeat commands whose results remain valid or systematically run a full build for Markdown content changes. Prefer a considered implementation over repeated corrections. Never claim a check was performed when it was not; report relevant checks that could not be performed.
 
 Do not make unsolicited architectural changes or start unrelated improvements.

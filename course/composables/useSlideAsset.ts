@@ -6,6 +6,7 @@ import { useFrontmatter } from "./useFrontmatter";
 const assets = import.meta.glob<string>([
 	"../chapters/**/*",
 	"!../chapters/**/*.md",
+	"!../chapters/**/*.{css,scss}",
 	"!../chapters/**/components/**/*",
 ], {
 	eager: true,

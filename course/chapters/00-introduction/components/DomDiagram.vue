@@ -5,13 +5,13 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 </script>
 
 <template>
-	<div class="intro-dom">
-		<p class="intro-dom-subtitle">
+	<div>
+		<p class="subtitle">
 			Document Object Model
 		</p>
 
-		<div class="intro-dom-grid">
-			<div class="intro-dom-source">
+		<div class="diagram-grid">
+			<div class="source">
 				<h2>Code HTML</h2>
 
 				<CodeWindow
@@ -23,17 +23,17 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 			</div>
 
 			<div
-				class="intro-dom-arrow"
+				class="connector"
 				aria-hidden="true"
 			>
 				<DiagramArrow />
 			</div>
 
-			<div class="intro-dom-tree">
+			<div>
 				<h2>Arbre DOM</h2>
 
 				<figure
-					class="intro-tree"
+					class="tree"
 					aria-label="Arbre DOM : main contient h2 et p, chacun contenant un nœud textuel"
 				>
 					<svg
@@ -41,13 +41,13 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 						role="img"
 						aria-hidden="true"
 					>
-						<g class="intro-tree__branches">
+						<g class="tree-branches">
 							<path d="M120 32 V50 M60 50 H180 M60 50 V67 M180 50 V67" />
 
 							<path d="M60 99 V125 M180 99 V125" />
 						</g>
 
-						<g class="intro-tree__element">
+						<g class="tree-element">
 							<rect
 								x="90"
 								y="1"
@@ -73,7 +73,7 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 							/>
 						</g>
 
-						<g class="intro-tree__text-node">
+						<g class="tree-text-node">
 							<rect
 								x="10"
 								y="125"
@@ -91,7 +91,7 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 							/>
 						</g>
 
-						<g class="intro-tree__labels">
+						<g class="tree-labels">
 							<text
 								x="120"
 								y="22"
@@ -130,8 +130,11 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 					</svg>
 				</figure>
 
-				<p class="intro-dom-role">
-					<DiagramArrow direction="up" />
+				<p class="role">
+					<DiagramArrow
+						class="role-arrow"
+						direction="up"
+					/>
 
 					<strong>JavaScript</strong>
 
@@ -141,18 +144,18 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 			</div>
 
 			<div
-				class="intro-dom-arrow"
+				class="connector"
 				aria-hidden="true"
 			>
 				<DiagramArrow />
 			</div>
 
-			<div class="intro-dom-result">
+			<div>
 				<h2>Navigateur</h2>
 
-				<div class="intro-browser">
+				<div class="browser">
 					<div
-						class="intro-browser__bar"
+						class="browser-bar"
 						aria-hidden="true"
 					>
 						<span />
@@ -162,15 +165,18 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 						<span />
 					</div>
 
-					<div class="intro-browser__content">
+					<div class="browser-content">
 						<h2>Hello</h2>
 
 						<p>Welcome</p>
 					</div>
 				</div>
 
-				<p class="intro-dom-role">
-					<DiagramArrow direction="up" />
+				<p class="role">
+					<DiagramArrow
+						class="role-arrow"
+						direction="up"
+					/>
 
 					<strong>CSS</strong>
 
@@ -180,7 +186,7 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 			</div>
 		</div>
 
-		<div class="intro-dom-doc">
+		<div class="documentation">
 			<TheDocumentation
 				href="https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model/Introduction"
 				label="Documentation DOM"
@@ -189,94 +195,94 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
 	</div>
 </template>
 
-<style scoped>
-.intro-dom-subtitle {
+<style scoped lang="scss">
+.subtitle {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.9rem;
 }
 
-.intro-dom-grid {
+.diagram-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr) 42px minmax(0, 1fr);
   align-items: start;
   margin-top: 30px;
+
+  > div > h2 {
+    margin: 0 0 15px;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    text-align: center;
+  }
 }
 
-.intro-dom-grid > div > h2 {
-  margin: 0 0 15px;
-  font-size: 0.9rem;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.intro-dom-arrow {
+.connector {
   display: flex;
   justify-content: center;
   padding-top: 116px;
 }
 
-.intro-dom-source :deep(.code-window) {
+.source :deep(.code-window) {
   --slidev-code-font-size: 13px;
   --slidev-code-line-height: 24px;
   --slidev-code-padding: 20px 14px;
   height: 200px;
 }
 
-.intro-tree {
+.tree {
   display: grid;
   height: 200px;
   margin: 0;
   place-items: center;
+
+  svg {
+    display: block;
+    width: 100%;
+    max-height: 100%;
+  }
 }
 
-.intro-tree svg {
-  display: block;
-  width: 100%;
-  max-height: 100%;
-}
-
-.intro-tree__branches {
+.tree-branches {
   fill: none;
   stroke: var(--color-muted);
   stroke-width: 1.5;
 }
 
-.intro-tree__element rect {
+.tree-element rect {
   fill: var(--color-primary-soft);
   stroke: var(--color-primary-strong);
 }
 
-.intro-tree__text-node rect {
+.tree-text-node rect {
   fill: var(--color-surface);
   stroke: var(--color-border);
 }
 
-.intro-tree__labels {
+.tree-labels {
   fill: var(--color-text);
   font-family: var(--font-mono);
   font-size: 12px;
   text-anchor: middle;
 }
 
-.intro-dom-role {
+.role {
   margin: 2px 0 0;
   color: var(--color-muted);
   font-size: 0.72rem;
   line-height: 1.4;
   text-align: center;
+
+  .role-arrow {
+    margin: 0 auto;
+  }
+
+  strong {
+    color: var(--color-primary-strong);
+    background: none;
+  }
 }
 
-.intro-dom-role :deep(.diagram-arrow) {
-  margin: 0 auto;
-}
-
-.intro-dom-role strong {
-  color: var(--color-primary-strong);
-  background: none;
-}
-
-.intro-browser {
+.browser {
   height: 200px;
   overflow: hidden;
   border: var(--border-thin);
@@ -284,38 +290,37 @@ import TheDocumentation from "../../../components/TheDocumentation.vue";
   background: var(--color-surface);
 }
 
-.intro-browser__bar {
+.browser-bar {
   display: flex;
   height: 27px;
   align-items: center;
   gap: 5px;
   border-bottom: var(--border-thin);
   padding: 0 11px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-border);
+  }
 }
 
-.intro-browser__bar span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-border);
-}
-
-.intro-browser__content {
+.browser-content {
   padding: 28px 20px;
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.6rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
 }
 
-.intro-browser__content h2 {
-  margin: 0 0 14px;
-  font-size: 1.6rem;
-}
-
-.intro-browser__content p {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.intro-dom-doc {
+.documentation {
   margin-top: 12px;
 }
-
 </style>

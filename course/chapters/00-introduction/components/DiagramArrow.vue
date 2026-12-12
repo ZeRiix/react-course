@@ -8,8 +8,8 @@ withDefaults(defineProps<{
 
 <template>
 	<svg
-		class="diagram-arrow"
-		:class="{ 'diagram-arrow--up': direction === 'up' }"
+		class="arrow"
+		:class="{ 'arrow--up': direction === 'up' }"
 		viewBox="0 0 32 32"
 		fill="none"
 		stroke="currentColor"
@@ -22,15 +22,15 @@ withDefaults(defineProps<{
 	</svg>
 </template>
 
-<style scoped>
-.diagram-arrow {
+<style scoped lang="scss">
+.arrow {
   display: block;
   width: 30px;
   height: 30px;
   color: var(--color-primary-strong);
-}
 
-.diagram-arrow--up {
-  transform: rotate(-90deg);
+  &--up {
+    transform: rotate(-90deg);
+  }
 }
 </style>
