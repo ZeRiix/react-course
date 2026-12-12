@@ -448,3 +448,74 @@
 .course-dark .course-copy-link__status {
   color: var(--color-primary);
 }
+
+.code-window {
+  --slidev-code-radius: 0;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(var(--color-muted-rgb), 0.45);
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+}
+
+.code-window__bar {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(var(--color-muted-rgb), 0.3);
+  padding: 5px 11px;
+}
+
+.code-window__controls {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+.code-window__controls span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+.code-window__controls--accent span {
+  background: var(--color-primary);
+}
+
+.code-window__controls--accent span:nth-child(2) {
+  opacity: 0.65;
+}
+
+.code-window__controls--accent span:nth-child(3) {
+  opacity: 0.35;
+}
+
+.code-window__filename {
+  color: var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.2;
+}
+
+.code-window__content {
+  min-height: 0;
+}
+
+.code-window .slidev-code-wrapper {
+  margin: 0;
+}
+
+.code-window .slidev-code {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+html:not(.dark) .code-window .shiki,
+html:not(.dark) .code-window .shiki span {
+  color: var(--shiki-dark);
+}
