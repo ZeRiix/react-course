@@ -92,3 +92,14 @@
     margin-top: 16px;
   }
 }
+
+.intro-exercise .course-exercise-grid {
+  min-height: 100%;
+  align-content: center;
+  align-items: center;
+}
+
+.intro-exercise .course-exercise-grid a {
+  color: var(--color-primary-strong);
+  text-decoration: underline;
+}

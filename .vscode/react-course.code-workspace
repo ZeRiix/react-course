@@ -5,8 +5,8 @@
 			"path": "../course"
 		},
 		{
-			"name": "exercises",
-			"path": "../exercises"
+			"name": "exercises/exo1",
+			"path": "../exercises/exo1"
 		},
 		{
 			"name": "project",
@@ -50,12 +50,13 @@
 
 		"cSpell.words": [
 			"chrono",
-			"oxlint"
+			"oxlint",
+			"slidev"
 		],
 		"cSpell.language": "en",
 		"cSpell.overrides": [
 			{
-				"filename": [".agents/**", "AGENTS.md"],
+				"filename": [".agents/**", "AGENTS.md", "**/*.md"],
 				"language": "fr,en"
 			}
 		],

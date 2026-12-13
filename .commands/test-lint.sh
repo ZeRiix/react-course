@@ -9,3 +9,6 @@ duplojs-oxlint --quiet --config oxlint.config.ts
 
 printf "\n${GREEN}course${RESET}\n"
 pnpm --filter @course test:lint
+
+printf "\n${GREEN}exercises/exo1${RESET}\n"
+pnpm --filter @exercises/exo1 test:lint

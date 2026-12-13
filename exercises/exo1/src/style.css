@@ -1,0 +1,13 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #18232b;
+    background: #f4f7fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}

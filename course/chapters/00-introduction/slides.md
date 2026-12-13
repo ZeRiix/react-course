@@ -395,3 +395,32 @@ vite.config.ts
 - `create-vite` génère le projet. Un projet Vite peut aussi être configuré manuellement.
 - `defineConfig` facilite la configuration grâce à l'autocomplétion permis par le typage.
 -->
+
+---
+layout: ExerciseLayout
+kicker: Exercice 01
+title: Catalogue de produits
+duration: 20 à 30 min
+durationLabel: Durée estimée
+class: intro-exercise
+---
+
+<script setup>
+import CatalogPreview from './components/CatalogPreview.vue'
+import TheCopyLink from '../../components/TheCopyLink.vue'
+</script>
+
+<div class="course-exercise-grid">
+<section>
+
+Construire une page avec :
+
+- Un header, une liste de produits et un footer.
+- Un composant `ProductCard` réutilisable avec des props typées.
+- Le nom et le prix de chaque produit, à partir de la collection `src/products.ts`.
+
+</section>
+<CatalogPreview />
+</div>
+
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo1" label="Lien exercice" />
