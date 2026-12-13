@@ -200,3 +200,198 @@ createRoot(document.getElementById("root")!)
 </CodeWindow>
 </section>
 </div>
+
+---
+layout: TheoryContentLayout
+kicker: JSX
+title: Du JSX au rendu
+---
+
+<script setup>
+import JsxRenderFlow from './components/JsxRenderFlow.vue'
+</script>
+
+<JsxRenderFlow>
+<template #source>
+
+```tsx
+const element = (
+    <h2 className="title">
+        Hello
+    </h2>
+);
+```
+
+</template>
+<template #transformed>
+
+```typescript
+const element = jsx("h2", {
+    className: "title",
+    children: "Hello",
+});
+```
+
+</template>
+<template #element>
+
+```javascript
+{
+    type: "h2",
+    props: {
+        className: "title",
+        children: "Hello",
+    },
+    key: null,
+}
+```
+
+</template>
+<template #dom>
+
+```html
+<h2 class="title">Hello</h2>
+```
+
+</template>
+</JsxRenderFlow>
+
+<!--
+**Tips:**
+- JSX est une extension syntaxique pour décrire des éléments dans du JavaScript. TSX permet de l'utiliser avec TypeScript.
+- Le runtime JSX moderne transforme JSX en appels à `jsx` ou `jsxs`.
+- React DOM manipule des nœuds DOM sans nécessairement produire de chaîne HTML intermédiaire.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Composition
+title: La conception en composants
+---
+
+<script setup>
+import ComponentDecomposition from './components/ComponentDecomposition.vue'
+</script>
+
+<ComponentDecomposition />
+
+<!--
+Une même interface peut être découpée de plusieurs façons pertinentes selon les responsabilités et les besoins de réutilisation.
+-->
+
+---
+layout: StaticCodeExampleLayout
+kicker: Composants
+title: Écrire un composant
+class: intro-component-example
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+</script>
+
+<CodeWindow filename="App.tsx">
+
+```tsx
+interface ProductCardProps {
+    name: string;
+    price: number;
+}
+
+function ProductCard(props: ProductCardProps) {
+    return (
+        <article>
+            <h2>{props.name}</h2>
+
+            <p>{props.price} €</p>
+        </article>
+    );
+}
+
+function App() {
+    return (
+        <main>
+            <ProductCard name="Keyboard" price={49} />
+            <ProductCard name="Monitor" price={199} />
+        </main>
+    );
+}
+```
+
+</CodeWindow>
+
+::note::
+
+- `ProductCardProps` définit le contrat des propriétés.
+- `ProductCard` est une fonction nommée en PascalCase ; elle reçoit les propriétés dans `props`.
+- Le JSX retourné décrit l'interface.
+- `App` compose deux composants `ProductCard`.
+- `name="Keyboard"` transmet une chaîne ; `price={49}` transmet une expression JavaScript.
+
+<!--
+- Les props sont des entrées en lecture seule.
+- Une prop peut recevoir toute valeur JavaScript compatible avec son contrat, y compris un objet ou une fonction.
+- [Documentation React : transmettre des props à un composant](https://react.dev/learn/passing-props-to-a-component)
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Environnement de développement
+title: Initialiser un projet
+---
+
+<script setup>
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<div class="intro-vite">
+<section class="intro-vite__setup">
+
+## Initialisation
+
+```bash
+pnpm create vite
+```
+
+Choisir **React** puis **TypeScript**.
+
+## Configuration Vite
+
+```typescript
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+    plugins: [react()],
+});
+```
+
+<TheDocumentation href="https://vite.dev/guide/" label="Documentation Vite" />
+
+</section>
+<section class="intro-vite__files">
+
+## Repères dans le projet
+
+```text
+src/
+  main.tsx
+  App.tsx
+  index.css
+index.html
+vite.config.ts
+```
+
+- `main.tsx` : point d'entrée React.
+- `App.tsx` : composant principal.
+- `index.css` : styles globaux.
+- `index.html` : page chargée par le navigateur.
+- `vite.config.ts` : configuration de Vite.
+
+</section>
+</div>
+
+<!--
+- `create-vite` génère le projet. Un projet Vite peut aussi être configuré manuellement.
+- `defineConfig` facilite la configuration grâce à l'autocomplétion permis par le typage.
+-->
