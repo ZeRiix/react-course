@@ -12,3 +12,6 @@ pnpm --filter @course test:lint
 
 printf "\n${GREEN}exercises/exo1${RESET}\n"
 pnpm --filter @exercises/exo1 test:lint
+
+printf "\n${GREEN}exercises/exo2${RESET}\n"
+pnpm --filter @exercises/exo2 test:lint

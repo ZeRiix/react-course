@@ -106,6 +106,8 @@ Keep reusable presentation infrastructure outside individual chapters.
 
 Do not duplicate a visual representation that is used by multiple slides. Reuse the same component or asset to preserve consistency.
 
+Encapsulate custom illustrations with their own structure, state or animation in Vue components. Keep Markdown focused on composition. Share functionality when multiple concrete uses are identified, without unnecessarily generalizing the illustrations.
+
 ## CSS and visual consistency
 
 The existing theme is the source of truth for the visual identity.
@@ -174,6 +176,8 @@ Avoid:
 
 A simple slide containing an illustration and a few explanations can be preferable to a complex custom layout.
 
+Adapt illustration and text sizes to the available space, balance and sufficiently space content areas, and vertically center groups when useful. Avoid unused space caused by poor distribution without filling space decoratively. Prioritize readability at a distance.
+
 Use native syntax highlighting for code. Use TwoSlash when type information provides pedagogical value.
 
 Do not manually recreate syntax highlighting with individual styled spans.
@@ -209,9 +213,15 @@ Exclude paraphrases, line-by-line explanations, descriptions of self-explanatory
 
 Prefer short, self-contained and actionable information. Use short lists and categories such as Tips, Définitions, Attention or Documentation when useful. Do not create artificial categories or impose a minimum amount of information.
 
+Keep only what students need to remember. Prefer concise, well-spaced lists when they improve readability, and avoid semicolons in presentation notes.
+
+Include important spoken information absent from the slide, while keeping notes structured and concise. Do not paraphrase illustrations or explain examples line by line. Link relevant concepts and APIs to official documentation; use `TheDocumentation` for visible links and prefer current React 19 documentation on react.dev.
+
 ## Pedagogical progression
 
 Introduce concepts when they become necessary to solve a problem.
+
+For each new concept, ensure the visible content or notes explain what it is, what it is for, when to use it and its limits. Use these questions as a design checklist, not a required writing format.
 
 Do not introduce later concepts merely to provide an overview of available technologies.
 

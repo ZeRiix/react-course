@@ -163,14 +163,8 @@
   text-align: right;
 }
 
-.course-prose strong {
-  color: inherit;
-  background: linear-gradient(transparent 58%, var(--color-primary-soft) 58%);
-}
-
 .course-dark .course-prose strong {
   color: var(--color-primary);
-  background: none;
 }
 
 .course-prose :not(pre) > code,

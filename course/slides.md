@@ -10,10 +10,16 @@ twoslash: true
 comark: true
 drawings:
   persist: false
-transition: slide-left
 css: unocss
-slide_info: false
+defaults:
+  transition: slide-left
+  slide_info: false
 
 src: ./chapters/00-introduction/slides.md
 chapter: 00-introduction
+---
+
+---
+src: ./chapters/01-rendering-and-reactivity/slides.md
+chapter: 01-rendering-and-reactivity
 ---

@@ -1,0 +1,126 @@
+.render-code {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 12px;
+  --slidev-code-padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 28px;
+
+  &__legend {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  &__legend p {
+    margin: 0 0 18px;
+  }
+}
+
+.events-example {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 14px;
+  --slidev-code-padding: 9px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+
+  p {
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+  }
+}
+
+.events-footer,
+.quantity-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.72rem;
+}
+
+.quantity-example {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 14px;
+  --slidev-code-padding: 9px 12px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 10px;
+}
+
+.quantity-state-legend {
+  font-size: 0.72rem;
+}
+
+.quantity-footer {
+  margin-top: 4px;
+}
+
+.illustration-code-switch.state-updates-switch .illustration-code-switch__surface {
+  height: 285px;
+}
+
+.state-update-code {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 40px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.ref-overview {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 14px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+  font-size: 0.75rem;
+  line-height: 1.4;
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  table {
+    margin: 18px 0 12px;
+    font-size: 0.7rem;
+  }
+
+  th, td {
+    padding: 6px;
+  }
+}
+
+.chapter-documentation {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.interactive-exercise-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-bottom: 20px;
+}
+
+.interactive-exercise-grid section > p:last-child {
+  margin-bottom: 0;
+}
+
+.interactive-exercise-link .course-copy-link__status {
+  right: 0;
+  left: auto;
+}
