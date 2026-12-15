@@ -124,3 +124,137 @@
   right: 0;
   left: auto;
 }
+
+.lifecycle-code {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 14px;
+  --slidev-code-padding: 9px 12px;
+  width: 70%;
+  height: 100%;
+  margin: 0 auto;
+
+  .code-window {
+    max-height: 100%;
+  }
+  .code-window__content {
+    overflow: auto;
+  }
+}
+
+.effect-example {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 13px;
+  --slidev-code-padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 24px;
+
+  &__legend {
+    margin-top: 5px;
+    font-size: 0.7rem;
+  }
+  &__footer {
+    margin-top: 7px;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+  }
+}
+
+.dependencies-example {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 13px;
+  --slidev-code-padding: 5px 10px;
+}
+
+.dependencies-summary,
+.cleanup-summary {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.cleanup-code {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 11px;
+  --slidev-code-padding: 8px 12px;
+  width: 70%;
+  height: 100%;
+  margin: 0 auto;
+
+  .code-window {
+    max-height: 100%;
+  }
+
+  .code-window__content {
+    overflow: auto;
+  }
+}
+
+.dependencies-example .slidev-code {
+  margin: 0;
+}
+
+.illustration-code-switch.cleanup-switch .illustration-code-switch__surface {
+  height: 275px;
+}
+
+.pitfalls-example {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 13px;
+  --slidev-code-padding: 8px 10px;
+
+  .slidev-code {
+    margin: 6px 0;
+  }
+}
+
+.pitfalls-comparison,
+.hooks-rules-code {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  font-size: 0.72rem;
+}
+
+.pitfalls-comparison p,
+.pitfalls-caption {
+  margin: 6px 0;
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
+.hooks-rules-intro,
+.hooks-rules-details,
+.hooks-tools {
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.hooks-rules-code {
+  --slidev-code-font-size: 10px;
+  --slidev-code-line-height: 12px;
+  --slidev-code-padding: 6px 10px;
+  margin-top: 8px;
+
+  .slidev-code {
+    margin: 4px 0;
+  }
+}
+
+.hooks-tools {
+  margin-top: 7px;
+}
+
+.other-hooks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 30px;
+  margin: 12px 0 16px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+
+  p {
+    margin: 4px 0 0;
+  }
+}

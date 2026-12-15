@@ -428,3 +428,485 @@ Utiliser `useState` pour l'affichage et `useRef` pour le champ, sans `useEffect`
 </div>
 </div>
 </div>
+
+---
+layout: TheoryContentLayout
+kicker: Cycle de vie
+title: Le cycle de vie d'un composant
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import CodeWindow from '../../components/CodeWindow.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+import ComponentLifecycleDiagram from './components/ComponentLifecycleDiagram.vue'
+</script>
+
+<IllustrationCodeSwitch class="lifecycle-switch">
+<template #illustration>
+<ComponentLifecycleDiagram />
+</template>
+<template #code>
+<div class="lifecycle-code">
+<CodeWindow filename="App.tsx">
+
+```tsx
+import { useState } from "react";
+
+function App() {
+    const [isVisible, setIsVisible] = useState(false);
+
+    return (
+        <main>
+            <button onClick={() => setIsVisible(!isVisible)}>
+                Toggle
+            </button>
+
+            {isVisible && <Counter />}
+        </main>
+    );
+}
+
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            {count}
+        </button>
+    );
+}
+```
+
+</CodeWindow>
+</div>
+</template>
+</IllustrationCodeSwitch>
+
+<TheDocumentation href="https://react.dev/learn/preserving-and-resetting-state" label="Preserving and Resetting State" />
+
+<!--
+- React conserve l'état local tant que l'identité de l'instance est préservée dans l'arborescence. Une nouvelle exécution de sa fonction n'est pas un nouveau montage.
+- Une modification des props ou de l'état peut entraîner une mise à jour.
+- Le démontage retire l'instance et détruit son état local. Un nouveau montage initialise un nouvel état.
+- Masquer un élément avec CSS ne démonte pas le composant : son cycle de vie ne se réduit pas à sa visibilité.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: useEffect
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+import EffectSyncDemo from './components/EffectSyncDemo.vue'
+</script>
+
+<div class="effect-example">
+<div>
+<CodeWindow filename="QuantitySelector.tsx">
+
+```tsx twoslash
+// @jsx: react-jsx
+// ---cut---
+import { useEffect, useState } from "react";
+
+function QuantitySelector() {
+    const [quantity, setQuantity] = useState(1);
+
+    useEffect(() => {
+        document.title = `Quantity: ${quantity}`;
+    }, [quantity]);
+
+    return (
+        <div>
+            <span>{quantity}</span>
+
+            <button onClick={() => setQuantity(quantity + 1)}>
+                Add
+            </button>
+        </div>
+    );
+}
+```
+
+</CodeWindow>
+<div class="effect-example__legend">Fonction : synchronisation · <code>[quantity]</code> : dépendance</div>
+</div>
+<EffectSyncDemo />
+</div>
+
+<div class="effect-example__footer">Synchroniser : timer · événement navigateur · bibliothèque externe · API du navigateur</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://react.dev/reference/react/useEffect" label="useEffect" />
+<TheDocumentation href="https://react.dev/learn/synchronizing-with-effects" label="Synchronizing with Effects" />
+</div>
+
+<!--
+- Un effet synchronise le composant avec un système extérieur à React. Il s'exécute après un commit selon ses dépendances, sans garantir qu'un affichage du navigateur ait déjà eu lieu.
+- Le rendu calcule l'interface. Un gestionnaire répond à une interaction précise. Un effet maintient une synchronisation avec un système extérieur.
+- Une valeur dérivée se calcule généralement pendant le rendu. Une action causée par une interaction appartient généralement à son gestionnaire.
+- Certains effets nécessitent un nettoyage pour libérer une ressource ou annuler la synchronisation. Les dépendances et le nettoyage déterminent leur comportement.
+- La progression de l'illustration montre un ordre logique, pas un délai imposé par React.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: Les dépendances d'un effet
+---
+
+<script setup>
+import TheDocumentation from '../../components/TheDocumentation.vue'
+import EffectDependenciesDiagram from './components/EffectDependenciesDiagram.vue'
+</script>
+
+<EffectDependenciesDiagram class="dependencies-example">
+<template #all>
+
+```tsx
+useEffect(() => {
+    console.log("Commit");
+});
+```
+
+</template>
+<template #mount>
+
+```tsx
+useEffect(() => {
+    console.log("Mounted");
+}, []);
+```
+
+</template>
+<template #quantity>
+
+```tsx
+useEffect(() => {
+    console.log(quantity);
+}, [quantity]);
+```
+
+</template>
+</EffectDependenciesDiagram>
+
+<div class="dependencies-summary">Après le montage, React compare chaque dépendance avec <code>Object.is</code>. Le tableau contient les valeurs réactives utilisées par l'effet.</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://react.dev/learn/lifecycle-of-reactive-effects" label="Lifecycle of Reactive Effects" />
+<TheDocumentation href="https://react.dev/learn/removing-effect-dependencies" label="Removing Effect Dependencies" />
+</div>
+
+<!--
+- Les dépendances déterminent quand une nouvelle synchronisation est nécessaire. Elles ne sont pas une liste arbitraire de conditions.
+- Les props, les états et les valeurs déclarées dans le corps du composant peuvent être réactifs. Omettre une valeur utilisée par l'effet peut conduire à utiliser une ancienne valeur.
+- Un tableau vide ne garantit pas une exécution unique pendant toute la durée de vie de l'application : un nouveau montage crée une nouvelle instance.
+- Modifier ref.current ne déclenche pas de rendu et ne permet donc pas de déclencher fiablement un effet.
+- L'illustration présente le comportement normal, sans les vérifications supplémentaires de StrictMode en développement.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: Le nettoyage d'un effet
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import CodeWindow from '../../components/CodeWindow.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+import EffectCleanupDiagram from './components/EffectCleanupDiagram.vue'
+</script>
+
+<IllustrationCodeSwitch class="cleanup-switch">
+<template #illustration>
+<EffectCleanupDiagram />
+</template>
+<template #code>
+<div class="cleanup-code">
+<CodeWindow filename="TickCounter.tsx">
+
+```tsx twoslash
+// @jsx: react-jsx
+// ---cut---
+import { useEffect, useState } from "react";
+
+interface TickCounterProps {
+    intervalMs: number;
+}
+
+function TickCounter(props: TickCounterProps) {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        const timer = window.setInterval(() => {
+            setCount((previous) => previous + 1);
+        }, props.intervalMs);
+
+        return () => {
+            window.clearInterval(timer);
+        };
+    }, [props.intervalMs]);
+
+    return <span>{count}</span>;
+}
+```
+
+</CodeWindow>
+</div>
+</template>
+</IllustrationCodeSwitch>
+
+<div class="cleanup-summary"><strong>Setup</strong> : démarrer la synchronisation · <strong>Cleanup</strong> : l'arrêter</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://react.dev/reference/react/useEffect" label="useEffect" />
+<TheDocumentation href="https://react.dev/learn/lifecycle-of-reactive-effects" label="Lifecycle of Reactive Effects" />
+</div>
+
+<!--
+- Le cycle de synchronisation d'un effet est distinct du cycle de vie du composant : plusieurs cycles peuvent se succéder pendant un montage.
+- Le setup peut retourner une fonction de cleanup. React l'exécute avant une nouvelle synchronisation si les dépendances changent, puis au démontage. Elle utilise les valeurs capturées par le setup correspondant.
+- Un effet ne nécessite pas systématiquement de cleanup. Lorsque c'est nécessaire, celui-ci arrête ou annule les opérations du setup pour éviter les abonnements multiples, les traitements inutiles et les fuites de ressources.
+- La fonction de mise à jour de setCount calcule le nouvel état à partir du précédent sans ajouter count aux dépendances de cet effet.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: Les pièges du cycle de rendu
+---
+
+<script setup>
+import RenderPitfallsDemo from './components/RenderPitfallsDemo.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<RenderPitfallsDemo class="pitfalls-example">
+<template #render>
+
+```tsx
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    setCount(count + 1);
+
+    return <span>{count}</span>;
+}
+```
+
+</template>
+<template #effect>
+
+```tsx
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        setCount(count + 1);
+    }, [count]);
+
+    return <span>{count}</span>;
+}
+```
+
+</template>
+<template #derived>
+<div class="pitfalls-comparison">
+<div>
+<strong>État et effet inutiles</strong>
+
+```tsx
+const [quantity, setQuantity] = useState(1);
+const [total, setTotal] = useState(25);
+
+useEffect(() => {
+    setTotal(quantity * 25);
+}, [quantity]);
+```
+
+<p>Un état supplémentaire et potentiellement un rendu supplémentaire.</p>
+</div>
+<div>
+<strong>Calcul pendant le rendu</strong>
+
+```tsx
+const [quantity, setQuantity] = useState(1);
+
+const total = quantity * 25;
+```
+
+<p>La valeur reste calculée à partir de l'état courant.</p>
+</div>
+</div>
+</template>
+<template #identity>
+<div class="pitfalls-comparison">
+<div>
+<strong>Objet recréé à chaque rendu</strong>
+
+```tsx
+const options = {
+    interval: 1000,
+};
+
+useEffect(() => {
+    console.log(options);
+}, [options]);
+```
+
+</div>
+<div>
+<strong>Objet créé dans l'effet</strong>
+
+```tsx
+useEffect(() => {
+    const options = {
+        interval: 1000,
+    };
+
+    console.log(options);
+}, []);
+```
+
+</div>
+</div>
+<p class="pitfalls-caption">Même contenu, nouvelle identité : <code>Object.is</code> considère les deux objets différents.</p>
+</template>
+</RenderPitfallsDemo>
+
+<div class="pitfalls-caption"><strong>StrictMode</strong> effectue des vérifications supplémentaires en développement : ce n'est pas une boucle infinie.</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://react.dev/learn/you-might-not-need-an-effect" label="You Might Not Need an Effect" />
+<TheDocumentation href="https://react.dev/learn/removing-effect-dependencies" label="Effect Dependencies" />
+<TheDocumentation href="https://react.dev/reference/react/StrictMode" label="StrictMode" />
+</div>
+
+<!--
+- Une mauvaise compréhension du cycle peut provoquer des boucles, des rendus inutiles ou des désynchronisations.
+- Une dépendance omise peut laisser l'effet utiliser une ancienne valeur capturée par sa closure. Ne pas supprimer arbitrairement une dépendance pour arrêter une boucle.
+- Modifier ref.current ne déclenche pas de rendu : une ref n'est pas une source réactive pour l'affichage.
+- Un calcul directement dérivé des props ou de l'état ne nécessite généralement pas d'effet.
+- En développement, StrictMode peut réexécuter le rendu pour détecter son impureté. Activé à la racine, il ajoute aussi un cycle de setup et cleanup des effets au montage. Ces vérifications sont limitées et n'ont pas lieu en production.
+- Désactiver StrictMode pour masquer un problème de nettoyage ne le corrige pas.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: Les règles des hooks
+---
+
+<script setup>
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<div class="hooks-rules-intro">Appeler les hooks <strong>au niveau supérieur</strong> et uniquement depuis un <strong>composant React ou un custom hook</strong>. Leur ordre doit rester cohérent entre les rendus.</div>
+<div class="hooks-rules-code">
+<div>
+<strong>Incorrect : appel conditionnel</strong>
+
+```tsx {2-4}
+function Search(props: SearchProps) {
+    if (props.isEnabled) {
+        const [query, setQuery] = useState("");
+    }
+
+    // ...
+}
+```
+
+</div>
+<div>
+<strong>Correct : appel au niveau supérieur</strong>
+
+```tsx {2}
+function Search(props: SearchProps) {
+    const [query, setQuery] = useState("");
+
+    if (!props.isEnabled) {
+        return null;
+    }
+    // ...
+}
+```
+
+</div>
+</div>
+<div class="hooks-rules-details">Éviter aussi les appels dans les boucles, fonctions imbriquées, gestionnaires d'événements et fonctions JavaScript ordinaires.</div>
+<div class="hooks-tools"><strong>Formatter</strong> : présentation · <strong>Linter</strong> : règles et patterns · <strong>Type checker</strong> : cohérence des types<br><strong>eslint-plugin-react-hooks</strong> : <code>rules-of-hooks</code> · <code>exhaustive-deps</code> · <code>set-state-in-render</code> · <code>set-state-in-effect</code> · <code>refs</code></div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://react.dev/reference/rules/rules-of-hooks" label="Rules of Hooks" />
+<TheDocumentation href="https://react.dev/reference/eslint-plugin-react-hooks" label="Hooks lint rules" />
+<TheDocumentation href="https://react.dev/learn/react-developer-tools" label="React Developer Tools" />
+</div>
+
+<!--
+- React associe les états et autres données des hooks à leurs appels successifs. Un ordre différent empêche de les retrouver correctement.
+- L'analyse statique détecte certains usages problématiques sans exécuter le programme, mais ne prouve pas sa correction. TypeScript vérifie les types et complète le linter : un code accepté par les deux peut contenir une erreur de logique.
+- Les exercices disposent déjà d'outils de formatage, lint et vérification des types. La liste ci-dessus ne signifie pas que toutes ces règles sont activées.
+- rules-of-hooks vérifie les contraintes d'appel et exhaustive-deps les dépendances. set-state-in-render signale notamment les mises à jour inconditionnelles pendant le rendu, set-state-in-effect les mises à jour synchrones potentiellement inutiles, et refs certains accès incorrects aux références pendant le rendu.
+- React Developer Tools propose Components pour inspecter l'arborescence, les props et les états, et Profiler pour observer les rendus et mesurer leur coût.
+- Ces règles concernent les hooks classiques. L'API use possède des contraintes particulières qui ne sont pas abordées ici. Les custom hooks seront approfondis dans le chapitre sur l'architecture.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Hooks
+title: Les autres hooks
+---
+
+<script setup>
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<div class="other-hooks">
+<div><strong>Gestion des états</strong><p><code>useReducer</code> centralise la logique de mise à jour d'un état dans un reducer.</p></div>
+<div><strong>Partage de dépendances</strong><p><code>useContext</code> accède à une valeur fournie par un contexte dans l'arborescence.</p></div>
+<div><strong>Optimisation</strong><p><code>useMemo</code> mémorise le résultat d'un calcul. <code>useCallback</code> conserve une référence de fonction tant que ses dépendances ne changent pas.</p></div>
+<div><strong>Synchronisation</strong><p><code>useLayoutEffect</code> synchronise après les modifications du DOM, avant l'affichage du navigateur.</p></div>
+<div><strong>Autres besoins</strong><p><code>useId</code> génère des identifiants pour associer des éléments d'interface. <code>useTransition</code> permet des mises à jour non urgentes sans bloquer les interactions prioritaires.</p></div>
+</div>
+<TheDocumentation href="https://react.dev/reference/react/hooks" label="Référence des hooks" />
+
+<!--
+- useReducer peut aider lorsque plusieurs actions modifient un même état selon des règles communes.
+- useContext permet notamment de distribuer des dépendances à une arborescence. Son utilisation sera illustrée avec le routage.
+- useMemo et useCallback servent principalement à optimiser et ne sont pas systématiques. useLayoutEffect peut retarder l'affichage : réserver son usage aux synchronisations qui doivent précéder celui-ci.
+- Cette sélection n'est pas exhaustive. Choisir les primitives selon le besoin plutôt que leur disponibilité.
+-->
+
+---
+layout: ExerciseLayout
+kicker: Exercice 03
+title: Chronomètre et débogage
+duration: 20 à 25 min
+durationLabel: Durée estimée
+---
+
+<script setup>
+import StopwatchPreview from './components/StopwatchPreview.vue'
+import TheCopyLink from '../../components/TheCopyLink.vue'
+</script>
+
+<div class="course-exercise-grid interactive-exercise-grid">
+<section>
+
+Un chronomètre partiellement implémenté présente plusieurs anomalies.
+
+- Identifier et expliquer les problèmes existants.
+- Corriger le démarrage, la pause et la réinitialisation.
+- Conserver le temps écoulé à la pause et reprendre à partir de celui-ci.
+- Garantir qu'un seul timer est actif et qu'il s'arrête au démontage.
+
+La réinitialisation arrête le chronomètre et le remet à zéro.
+
+</section>
+<div>
+<StopwatchPreview />
+<div class="interactive-exercise-link">
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo3" label="Lien exercice" />
+</div>
+</div>
+</div>
