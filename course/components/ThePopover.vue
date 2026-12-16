@@ -27,7 +27,14 @@ function onKeydown(event: KeyboardEvent) {
 		return;
 	}
 
-	if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown"].includes(event.key)) {
+	if ([
+		"ArrowLeft",
+		"ArrowRight",
+		"ArrowUp",
+		"ArrowDown",
+		"PageUp",
+		"PageDown",
+	].includes(event.key)) {
 		event.preventDefault();
 		event.stopPropagation();
 		closeDialog();

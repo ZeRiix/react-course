@@ -910,3 +910,390 @@ La réinitialisation arrête le chronomètre et le remet à zéro.
 </div>
 </div>
 </div>
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Le principe des signaux
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import SignalPrincipleDemo from './components/SignalPrincipleDemo.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<IllustrationCodeSwitch>
+<template #illustration>
+<SignalPrincipleDemo />
+</template>
+<template #code>
+
+```typescript twoslash
+import { signal } from "@preact/signals-core";
+
+const quantity = signal(1);
+
+console.log(quantity.value); // 1
+
+quantity.value += 1;
+
+console.log(quantity.value); // 2
+```
+
+</template>
+</IllustrationCodeSwitch>
+
+<TheDocumentation href="https://github.com/preactjs/signals/tree/main/packages/core" label="Preact Signals Core" />
+
+<!--
+- Un signal est une primitive qui conserve une valeur observable et évolutive. Son identité reste stable lorsque sa valeur change.
+- La lecture et la modification passent par value. Contrairement à une variable ordinaire, le signal peut notifier ses consommateurs abonnés.
+- Une nouvelle lecture de value donne immédiatement la valeur modifiée, contrairement à une variable d'état capturée dans un rendu React. Une lecture ponctuelle ne rend pas la variable qui reçoit la valeur réactive.
+- Un signal peut être utilisé indépendamment d'un composant ou d'un framework. Vue, Angular et Solid proposent des mécanismes similaires, avec leurs propres implémentations.
+- Les propriétés internes des objets et tableaux ne sont pas automatiquement réactives. Pour notifier le signal, remplacer généralement sa valeur par un nouvel objet ou tableau.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Les dépendances réactives
+---
+
+<script setup>
+import ReactiveDependenciesDiagram from './components/ReactiveDependenciesDiagram.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<ReactiveDependenciesDiagram>
+<template #multiple>
+
+```typescript twoslash
+import { signal, computed } from "@preact/signals-core";
+
+const quantity = signal(2);
+const unitPrice = signal(25);
+
+const total = computed(() => {
+    return quantity.value * unitPrice.value;
+});
+
+console.log(total.value); // 50
+quantity.value = 3;
+console.log(total.value); // 75
+```
+
+</template>
+<template #dynamic>
+
+```typescript twoslash
+import { signal, computed } from "@preact/signals-core";
+
+const isDiscounted = signal(false);
+const regularPrice = signal(50);
+const discountPrice = signal(35);
+
+const price = computed(() => {
+    return isDiscounted.value
+        ? discountPrice.value
+        : regularPrice.value;
+});
+```
+
+</template>
+</ReactiveDependenciesDiagram>
+
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/core/README.md#computedfn" label="computed" />
+
+<!--
+- computed crée une valeur dérivée réactive. Les lectures effectuées pendant son calcul identifient automatiquement ses dépendances et forment un graphe.
+- Seules les lectures réellement exécutées sont suivies : une condition peut faire évoluer les dépendances lors d'une réévaluation. Une lecture hors contexte réactif ne crée pas automatiquement d'abonnement.
+- Contrairement au tableau de dépendances de useEffect, les dépendances sont découvertes par les lectures du calcul. Ce suivi n'élimine pas les dépendances circulaires ni les effets mal conçus.
+- Les valeurs dérivées de Preact Signals sont évaluées à la demande : une invalidation ne provoque pas nécessairement un recalcul immédiat sans consommateur. Dans l'illustration, le consommateur observe la valeur dérivée.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Les signaux dans React
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import SignalReactDiagram from './components/SignalReactDiagram.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<IllustrationCodeSwitch class="signals-slide">
+<template #illustration>
+<SignalReactDiagram />
+</template>
+<template #code>
+
+```tsx twoslash
+// @jsx: react-jsx
+// ---cut---
+import { signal } from "@preact/signals-react";
+
+const quantity = signal(1);
+
+function QuantitySelector() {
+    function increment() {
+        quantity.value++;
+    }
+
+    return (
+        <div>
+            <span>{quantity.value}</span>
+            <button onClick={increment}>Add</button>
+        </div>
+    );
+}
+```
+
+</template>
+</IllustrationCodeSwitch>
+
+<div class="signals-summary"><code>@preact/signals-react</code> fournit les primitives et l'adaptateur. <code>@preact/signals-react-transform</code> instrumente les composants.<br><code>{quantity.value}</code> lit la valeur au rendu. <code>{quantity}</code> peut actualiser directement le texte.</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://github.com/preactjs/signals/tree/main/packages/react" label="Signals React" />
+<TheDocumentation href="https://github.com/preactjs/signals/tree/main/packages/react-transform" label="Transformateur" />
+</div>
+
+<!--
+- Les signaux ne sont pas une primitive native de React. Le système réactif existe indépendamment du moteur de rendu et l'adaptateur relie les changements aux composants consommateurs.
+- L'exemple suppose le transformateur configuré. Le cours et les exercices retiennent son mode « all » ; son intégration Vite et sa compatibilité seront vérifiées lors de la préparation de l'exercice 04. useSignals() permet une instrumentation manuelle.
+- Dans <span>{quantity.value}</span>, le composant lit la valeur pendant son rendu. Dans <span>{quantity}</span>, l'adaptateur peut actualiser directement ce contenu textuel sans réexécuter le composant englobant pour cette modification. Cette optimisation concerne les usages compatibles, pas tous les attributs ou expressions JSX.
+- Le cours privilégie .value pour distinguer le signal de sa valeur. Un composant peut être réexécuté pour d'autres raisons, notamment un rendu de son parent. Les contraintes générales du cycle de vie React restent applicables.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Signaux et cycle de vie
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import SignalScopeDemo from './components/SignalScopeDemo.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<IllustrationCodeSwitch class="signals-slide">
+<template #illustration>
+<SignalScopeDemo />
+</template>
+<template #code>
+
+::code-group
+```tsx twoslash [Signal partagé]
+// @jsx: react-jsx
+// ---cut---
+import { signal } from "@preact/signals-react";
+
+const count = signal(0); // partagé entre les instances
+
+function Counter() {
+    return <button onClick={() => count.value++}>{count.value}</button>;
+}
+```
+```tsx twoslash [Signal local]
+// @jsx: react-jsx
+// ---cut---
+import { useSignal } from "@preact/signals-react";
+
+function Counter() {
+    const count = useSignal(0); // propre à cette instance
+
+    return <button onClick={() => count.value++}>{count.value}</button>;
+}
+```
+```tsx twoslash [À éviter]
+// @jsx: react-jsx
+// ---cut---
+import { signal } from "@preact/signals-react";
+
+function Counter() {
+    const count = signal(0); // nouveau signal à chaque rendu
+
+    return <button onClick={() => count.value++}>{count.value}</button>;
+}
+```
+::
+
+</template>
+</IllustrationCodeSwitch>
+
+<div class="signals-summary"><strong>Réactivité</strong> : notifier les consommateurs. <strong>Durée de vie</strong> : conserver la bonne instance.</div>
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/react/README.md#hooks" label="Hooks Signals" />
+
+<!--
+- signal crée une nouvelle instance à chaque appel, dans un module ou une fonction ordinaire. Sa durée de vie dépend de la conservation de cette instance.
+- Un signal déclaré dans un module peut être consommé par plusieurs composants. Le déclarer systématiquement à cet endroit introduirait des états partagés involontaires.
+- useSignal conserve l'instance entre les rendus et l'associe au cycle de vie du composant. Chaque montage possède son propre signal. Ce hook respecte les règles générales des hooks.
+- Appeler signal directement dans le corps du composant recrée le signal à chaque exécution et ne conserve donc pas l'état local entre les rendus. Choisir la portée selon la responsabilité de la donnée.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Les valeurs dérivées
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import SignalComputedDiagram from './components/SignalComputedDiagram.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<IllustrationCodeSwitch class="signals-slide">
+<template #illustration>
+<SignalComputedDiagram />
+</template>
+<template #code>
+
+```tsx twoslash
+// @jsx: react-jsx
+// ---cut---
+import { useSignal, useComputed } from "@preact/signals-react";
+
+function QuantitySelector() {
+    const quantity = useSignal(1);
+    const unitPrice = useSignal(25);
+    const total = useComputed(() => quantity.value * unitPrice.value);
+
+    return (
+        <div>
+            <p>Quantity: {quantity.value}</p>
+            <p>Total: {total.value} €</p>
+            <button onClick={() => quantity.value++}>Add</button>
+        </div>
+    );
+}
+```
+
+</template>
+</IllustrationCodeSwitch>
+
+<div class="signals-summary"><code>computed(() =&gt; ...)</code> crée une valeur dérivée autonome. <code>useComputed(() =&gt; ...)</code> conserve son instance dans le composant.</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/core/README.md#computedfn" label="computed" />
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/react/README.md#hooks" label="Hooks Signals" />
+</div>
+
+<!--
+- Une valeur calculée est en lecture seule et son calcul doit être exempt d'effets de bord : pas de requête HTTP, de modification d'un autre signal ou d'action applicative.
+- Les dépendances sont les signaux effectivement lus pendant le calcul. Une valeur JavaScript ordinaire ne devient pas automatiquement réactive. L'évaluation peut être différée jusqu'à la consommation et le résultat reste mémorisé tant qu'une réévaluation n'est pas nécessaire.
+- Une valeur dérivée peut être consommée par plusieurs composants ou d'autres valeurs dérivées, indépendamment du cycle de rendu.
+- Comme pour l'état dérivé inutile vu précédemment, éviter de dupliquer une information calculable dans un état mutable. Avec les hooks natifs, un calcul simple peut être effectué directement pendant le rendu. computed n'est pas nécessaire pour chaque calcul trivial et ne correspond pas directement à useMemo.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Signaux
+title: Les effets réactifs
+---
+
+<script setup>
+import IllustrationCodeSwitch from '../../components/IllustrationCodeSwitch.vue'
+import SignalEffectDemo from './components/SignalEffectDemo.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<IllustrationCodeSwitch class="signals-slide">
+<template #illustration>
+<SignalEffectDemo />
+</template>
+<template #code>
+
+::code-group
+```typescript twoslash [Autonome]
+import { signal, effect } from "@preact/signals-react";
+
+const quantity = signal(1);
+const dispose = effect(() => {
+    console.log(quantity.value); // 1, puis 2, puis 3
+});
+
+quantity.value = 2;
+quantity.value = 3;
+dispose();
+quantity.value = 4; // aucun affichage
+```
+```tsx twoslash [Dans React]
+// @jsx: react-jsx
+// ---cut---
+import { useSignal, useSignalEffect } from "@preact/signals-react";
+
+function QuantitySelector() {
+    const quantity = useSignal(1);
+
+    useSignalEffect(() => {
+        document.title = `Quantity: ${quantity.value}`;
+    });
+
+    return <button onClick={() => quantity.value++}>{quantity.value}</button>;
+}
+```
+```typescript twoslash [Boucle réactive]
+import { signal, effect } from "@preact/signals-react";
+
+const count = signal(0);
+
+effect(() => {
+    count.value++; // lit et modifie sa propre dépendance
+}); // Boucle réactive : ne pas exécuter
+```
+::
+
+</template>
+</IllustrationCodeSwitch>
+
+<div class="signals-summary"><code>effect</code> retourne un disposer. <code>useSignalEffect</code> associe l'abonnement au composant. Les lectures synchrones de signaux déterminent les dépendances.</div>
+<div class="chapter-documentation">
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/core/README.md#effectfn" label="effect" />
+<TheDocumentation href="https://github.com/preactjs/signals/blob/main/packages/react/README.md#hooks" label="Hooks Signals" />
+</div>
+
+<!--
+- Un effet réalise un traitement en réaction aux signaux lus pendant son exécution. Il sert par exemple à synchroniser le stockage local, le titre du document ou une bibliothèque externe. Contrairement à computed, il ne produit pas une valeur dérivée.
+- effect s'exécute immédiatement puis lors des modifications de ses dépendances. Son disposer détruit l'abonnement. Un effet autonome créé hors du composant ne disparaît pas automatiquement au démontage de celui-ci.
+- Le callback peut lui-même retourner une fonction de cleanup pour libérer une ressource avant la prochaine exécution ou à la destruction. Cette fonction est distincte du disposer retourné par effect.
+- useSignalEffect associe l'abonnement au cycle de vie du composant et suit automatiquement les lectures synchrones de signaux. Les lectures après await ne sont pas automatiquement suivies.
+- Un effet qui lit et modifie sa propre dépendance peut créer un cycle. Le suivi automatique ne dispense pas de comprendre les dépendances ni de gérer les ressources.
+- Une action utilisateur peut généralement être traitée par une fonction ordinaire. Réserver les effets aux synchronisations justifiées.
+-->
+
+---
+layout: ExerciseLayout
+kicker: Exercice 04
+title: Panier réactif
+duration: 25 à 30 min
+durationLabel: Durée estimée
+---
+
+<script setup>
+import CartPreview from './components/CartPreview.vue'
+import TheCopyLink from '../../components/TheCopyLink.vue'
+</script>
+
+<div class="course-exercise-grid interactive-exercise-grid cart-exercise">
+<section>
+
+À partir du panier fourni :
+
+- Augmenter ou diminuer la quantité de chaque produit, sans descendre sous 1.
+- Retirer un produit du panier.
+- Calculer automatiquement le montant total.
+- Sauvegarder le panier dans le `localStorage` et le restaurer au rechargement.
+
+Utiliser `@preact/signals-react` pour l'état, les valeurs dérivées et la synchronisation avec le stockage. Ne pas stocker le total comme un état indépendant ni utiliser un effet pour le recalculer.
+
+</section>
+<div>
+<CartPreview />
+<div class="interactive-exercise-link">
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo4" label="Lien exercice" />
+</div>
+</div>
+</div>

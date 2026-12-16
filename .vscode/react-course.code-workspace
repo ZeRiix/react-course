@@ -17,6 +17,10 @@
 			"path": "../exercises/exo3"
 		},
 		{
+			"name": "exercises/exo4",
+			"path": "../exercises/exo4"
+		},
+		{
 			"name": "project",
 			"path": "../project"
 		},

@@ -11,19 +11,23 @@
         "test:lint": "./.commands/test-lint.sh",
         "postinstall": "cd .. && patch-package --patch-dir course/patches --error-on-fail"
     },
-    "dependencies": {
-        "@duplojs/lang": "0.1.0-beta.11",
-        "@slidev/cli": "53.2.1",
-        "slidev-theme-neversink": "0.4.1",
-        "vue": "3.5.43"
-    },
     "devDependencies": {
-        "@slidev/types": "53.2.1",
-        "@types/web": "0.0.357",
+        "@duplojs/lang": "0.1.0-beta.12",
+        "@slidev/cli": "53.4.0",
+        "slidev-theme-neversink": "0.4.1",
+        "vue": "3.5.47",
+        "@preact/signals-core": "1.15.0",
+        "@preact/signals-react": "3.13.0",
+        "react": "19.3.1",
+        "@types/react": "19.3.4",
+        "react-dom": "19.3.1",
+        "@types/react-dom": "19.3.0",
+        "@slidev/types": "53.4.0",
+        "@types/web": "0.0.369",
         "@vue/tsconfig": "0.9.1",
         "patch-package": "8.0.1",
-        "playwright-chromium": "^1.64.1",
-        "sass-embedded": "1.104.1",
+        "playwright-chromium": "^1.66.0",
+        "sass-embedded": "1.109.0",
         "vue-tsc": "3.4.1"
     }
 }

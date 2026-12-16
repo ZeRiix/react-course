@@ -258,3 +258,135 @@
     margin: 4px 0 0;
   }
 }
+
+.signal-demo {
+  font-size: .78rem;
+
+  &__controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  button {
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-soft);
+    padding: 6px 10px;
+    color: var(--color-primary-strong);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  button[aria-pressed="false"], button:disabled {
+    color: var(--color-muted);
+    opacity: .6;
+  }
+
+  &__flow {
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__flow > span, &__link {
+    color: var(--color-primary-strong);
+  }
+
+  &__node {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    border: 2px solid var(--color-primary-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    padding: 14px;
+    text-align: center;
+  }
+
+  &__node small, &__instance span {
+    color: var(--color-muted);
+    font-size: .68rem;
+  }
+
+  &__node strong {
+    font-size: 1rem;
+  }
+
+  &__scope {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+    max-width: 650px;
+    margin: auto;
+  }
+
+  &__shared {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    padding: 8px;
+  }
+
+  &__instance {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 7px;
+    border: var(--border-thin);
+    padding: 10px;
+  }
+
+  &__instance.absent, &__inactive {
+    opacity: .4;
+  }
+
+  p {
+    margin: 10px 0 0;
+    color: var(--color-muted);
+    text-align: center;
+    font-size: .7rem;
+  }
+}
+
+.signals-summary {
+  margin: 4px 0 10px;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.course-prose .signals-slide .illustration-code-switch__surface {
+  height: 250px;
+}
+
+.course-prose .signals-slide {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 13px;
+  --slidev-code-padding: 8px 12px;
+}
+
+.signals-slide .signal-demo__flow {
+  min-height: 160px;
+}
+
+.signal-demo__instance .signal-demo__node {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+.cart-exercise {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.cart-exercise ul {
+  margin: 12px 0;
+}
+
+.cart-exercise li + li {
+  margin-top: 0.45em;
+}
