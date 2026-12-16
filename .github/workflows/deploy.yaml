@@ -19,7 +19,7 @@ jobs:
           node-version: '24.18.0'
           cache: pnpm
       - run: pnpm ci
-      - run: pnpm --filter @course build --base /${{ github.event.repository.name }}/
+      - run: pnpm --filter course build --base /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: course/dist

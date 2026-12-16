@@ -38,21 +38,15 @@ importers:
       '@duplojs/lang':
         specifier: 0.1.0-beta.12
         version: 0.1.0-beta.12
-      '@slidev/cli':
-        specifier: 53.4.0
-        version: 53.4.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@types/markdown-it@14.2.0)(@types/node@22.20.8)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(srvx@1.0.9)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(esbuild@0.28.2)(katex@0.19.1)(lightningcss@1.33.0)(markdown-it@14.3.3)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.0)(postcss@8.5.35)(react@19.3.1)(rolldown@1.4.0)(sass-embedded@1.109.0)(sass@1.104.1)(srvx@1.0.9)(supports-color@8.1.1)(tsx@4.23.16)(typescript@6.0.3)
-      slidev-theme-neversink:
-        specifier: 0.4.1
-        version: 0.4.1(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(esbuild@0.28.2)(markdown-it@14.3.3)(rolldown@1.4.0)(srvx@1.0.9)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
-      vue:
-        specifier: 3.5.47
-        version: 3.5.47(typescript@6.0.3)
       '@preact/signals-core':
         specifier: 1.15.0
         version: 1.15.0
       '@preact/signals-react':
         specifier: 3.13.0
         version: 3.13.0(react@19.3.1)
+      '@slidev/cli':
+        specifier: 53.4.0
+        version: 53.4.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@types/markdown-it@14.2.0)(@types/node@22.20.8)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(srvx@1.0.9)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(esbuild@0.28.2)(katex@0.19.1)(lightningcss@1.33.0)(markdown-it@14.3.3)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.0)(postcss@8.5.35)(react@19.3.1)(rolldown@1.4.0)(sass-embedded@1.109.0)(sass@1.104.1)(srvx@1.0.9)(supports-color@8.1.1)(tsx@4.23.16)(typescript@6.0.3)
       '@slidev/types':
         specifier: 53.4.0
         version: 53.4.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(esbuild@0.28.2)(katex@0.19.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(rolldown@1.4.0)(srvx@1.0.9)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1))
@@ -83,6 +77,12 @@ importers:
       sass-embedded:
         specifier: 1.109.0
         version: 1.109.0
+      slidev-theme-neversink:
+        specifier: 0.4.1
+        version: 0.4.1(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(esbuild@0.28.2)(markdown-it@14.3.3)(rolldown@1.4.0)(srvx@1.0.9)(supports-color@8.1.1)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.109.0)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@6.0.3)
       vue-tsc:
         specifier: 3.4.1
         version: 3.4.1(typescript@6.0.3)
@@ -225,8 +225,6 @@ importers:
       vite:
         specifier: 8.4.4
         version: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.104.1)(sass@1.104.1)(tsx@4.23.16)(yaml@2.9.1)
-
-  project: {}
 
 packages:
 
