@@ -21,10 +21,6 @@
 			"path": "../exercises/exo4"
 		},
 		{
-			"name": "project",
-			"path": "../project"
-		},
-		{
 			"name": "origin",
 			"path": ".."
 		}

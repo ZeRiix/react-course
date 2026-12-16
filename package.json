@@ -9,7 +9,7 @@
   "scripts": {
     "test:types": "./.commands/test-types.sh",
     "test:lint": "./.commands/test-lint.sh",
-    "remove-modules": "rm -rf node_modules course/node_modules project/node_modules exercises/*/node_modules",
+    "remove-modules": "rm -rf node_modules course/node_modules exercises/*/node_modules",
     "prepare": "husky"
   },
   "devDependencies": {

@@ -6,3 +6,5 @@ cache
 .temp
 *.generate.*
 *.generate
+/private/
+/.vscode/react-course-local.code-workspace

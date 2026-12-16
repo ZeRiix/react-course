@@ -1,6 +1,5 @@
 # pnpm-workspace.yaml
 packages:
-  - "project"
   - "course"
   - "exercises/*"
 allowBuilds:
