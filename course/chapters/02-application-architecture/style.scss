@@ -1,0 +1,138 @@
+.architecture-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  padding-top: 24px;
+
+  h2 {
+    margin: 0 0 20px;
+    color: var(--color-primary-strong);
+    font-size: 1.05rem;
+  }
+
+  strong {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  p, ul {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  li + li {
+    margin-top: 0.45em;
+  }
+
+  &__file {
+    border-left: var(--accent-border-width) solid var(--color-primary);
+    background: var(--color-surface);
+    padding: 18px;
+  }
+
+  &__branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 18px 0 0 20px;
+    border-left: var(--border-thin);
+    padding-left: 18px;
+  }
+
+  &__branches > div {
+    border-top: 2px solid var(--color-primary);
+    padding-top: 10px;
+  }
+
+  &__result {
+    grid-column: 1 / -1;
+    border-top: var(--border-thin);
+    padding-top: 14px;
+    color: var(--color-muted);
+    text-align: center;
+    font-weight: 700;
+  }
+}
+
+.architecture-tree {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+
+  pre {
+    margin: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.27;
+  }
+
+  &__app { color: var(--color-primary-strong); }
+  &__domain { color: var(--color-text); }
+  &__page { color: var(--color-primary-strong); font-weight: 700; }
+
+  &__legend {
+    display: grid;
+    gap: 24px;
+    border-left: var(--accent-border-width) solid var(--color-primary);
+    padding-left: 20px;
+  }
+
+  &__legend p {
+    margin: 3px 0 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+}
+
+.architecture-code-intro {
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.architecture-code {
+  --slidev-code-font-size: 11px;
+  --slidev-code-line-height: 11px;
+  --slidev-code-padding: 7px 10px;
+  gap: 14px;
+}
+
+.architecture-code-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+
+  .course-documentation {
+    padding: 7px 10px;
+    font-size: 0.7rem;
+  }
+}
+
+.architecture-reactive {
+  h2 {
+    margin: 0 0 8px;
+    color: var(--color-primary-strong);
+    font-size: 0.8rem;
+  }
+
+  p {
+    margin: 9px 0;
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .code-window + .code-window {
+    margin-top: 8px;
+  }
+}
+
+.architecture-exercise__link {
+  margin-top: 16px;
+}
