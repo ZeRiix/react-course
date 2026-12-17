@@ -184,6 +184,8 @@ Do not manually recreate syntax highlighting with individual styled spans.
 
 ## Interactive illustrations
 
+Prefer static compositions for future slides unless an interactive simulation genuinely helps explain a mechanism.
+
 Interactive illustrations must explain a concept or demonstrate a behavior.
 
 Use simple wireframes and abstract representations when realistic interfaces do not provide additional educational value.
