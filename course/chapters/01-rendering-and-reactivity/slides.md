@@ -1062,7 +1062,7 @@ function QuantitySelector() {
 
 <!--
 - Les signaux ne sont pas une primitive native de React. Le système réactif existe indépendamment du moteur de rendu et l'adaptateur relie les changements aux composants consommateurs.
-- L'exemple suppose le transformateur configuré. Le cours et les exercices retiennent son mode « all » ; son intégration Vite et sa compatibilité seront vérifiées lors de la préparation de l'exercice 04. useSignals() permet une instrumentation manuelle.
+- L'exemple suppose le transformateur configuré. L'exercice 04 configure son mode « all » avec detectTransformedJSX dans Vite. useSignals() permet une instrumentation manuelle.
 - Dans <span>{quantity.value}</span>, le composant lit la valeur pendant son rendu. Dans <span>{quantity}</span>, l'adaptateur peut actualiser directement ce contenu textuel sans réexécuter le composant englobant pour cette modification. Cette optimisation concerne les usages compatibles, pas tous les attributs ou expressions JSX.
 - Le cours privilégie .value pour distinguer le signal de sa valeur. Un composant peut être réexécuté pour d'autres raisons, notamment un rendu de son parent. Les contraintes générales du cycle de vie React restent applicables.
 -->

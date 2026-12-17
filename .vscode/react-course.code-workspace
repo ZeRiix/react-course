@@ -21,6 +21,14 @@
 			"path": "../exercises/exo4"
 		},
 		{
+			"name": "exercises/exo5",
+			"path": "../exercises/exo5"
+		},
+		{
+			"name": "exercises/exo6",
+			"path": "../exercises/exo6"
+		},
+		{
 			"name": "origin",
 			"path": ".."
 		}

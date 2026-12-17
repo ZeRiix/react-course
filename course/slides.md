@@ -23,3 +23,13 @@ chapter: 00-introduction
 src: ./chapters/01-rendering-and-reactivity/slides.md
 chapter: 01-rendering-and-reactivity
 ---
+
+---
+src: ./chapters/02-application-architecture/slides.md
+chapter: 02-application-architecture
+---
+
+---
+src: ./chapters/03-navigation/slides.md
+chapter: 03-navigation
+---
