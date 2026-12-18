@@ -1,0 +1,13 @@
+{
+    "extends": "@duplojs/code-config/tsconfig/base.json",
+    "compilerOptions": {
+        "types": [
+            "node"
+        ]
+    },
+    "include": [
+        "frontend/vite.config.ts",
+        "backend/*.config.ts",
+        "oxlint.config.ts"
+    ]
+}

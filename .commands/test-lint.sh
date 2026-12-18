@@ -32,3 +32,6 @@ pnpm --filter @exercises/exo6 test:lint
 
 printf "\n${GREEN}exercises/exo7${RESET}\n"
 pnpm --filter @exercises/exo7 test:lint
+
+printf "\n${GREEN}exercises/exo8${RESET}\n"
+pnpm --filter @exercises/exo8 test:lint

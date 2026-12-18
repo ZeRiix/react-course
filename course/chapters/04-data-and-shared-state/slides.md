@@ -821,7 +821,6 @@ export function usePage() {
 ```
 
 </CodeWindow>
-<p class="http-scroll-hint">Faire défiler le code pour voir les actions et les valeurs retournées.</p>
 <template #aside>
 <HttpPageFlow />
 </template>
@@ -840,12 +839,13 @@ export function usePage() {
 layout: ExerciseLayout
 kicker: Exercice 08
 title: Application de réservation
-duration: 30 minutes
+duration: 30 à 45 minutes
 durationLabel: Durée estimée
 ---
 
 <script setup>
 import ReservationExercisePreview from './components/ReservationExercisePreview.vue'
+import TheCopyLink from '../../components/TheCopyLink.vue'
 </script>
 
 <div class="course-exercise-grid reservation-exercise">
@@ -853,7 +853,7 @@ import ReservationExercisePreview from './components/ReservationExercisePreview.
 
 Construire une application de réservation à partir de l'API HTTP et du contrat fournis.
 
-- **Catalogue** : récupérer les produits disponibles et accéder à leur détail.
+- **Catalogue** : récupérer les détails de pagination et les produits, naviguer entre les pages disponibles et accéder au détail d’un produit.
 - **Produit** : charger ses informations et son stock à partir de son identifiant, puis réserver une unité. Afficher le résultat ou la raison du refus et actualiser les données après une réservation réussie.
 - **Réservations** : récupérer et afficher les produits réservés et leurs quantités.
 - Organiser l'application par domaines et par pages, composer les interfaces et utiliser des composables, des signaux et TanStack Router.
@@ -861,11 +861,12 @@ Construire une application de réservation à partir de l'API HTTP et du contrat
 
 Le back-end et les ressources de typage sont fournis.
 
-Routes POST : ` /find-many-product`, `/find-product`, `/reserve-product`, `/find-many-reservation`.
+Routes POST : `/find-product-page-details`, `/find-many-product`, `/find-product`, `/reserve-product`, `/find-many-reservation`.
 
 </section>
 <div>
 <ReservationExercisePreview />
-<p>Illustrations indicatives, sans reproduction graphique imposée.</p>
+<br />
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo8" label="Lien exercice" />
 </div>
 </div>

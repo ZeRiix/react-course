@@ -33,6 +33,10 @@
 			"path": "../exercises/exo7"
 		},
 		{
+			"name": "exercises/exo8",
+			"path": "../exercises/exo8"
+		},
+		{
 			"name": "origin",
 			"path": ".."
 		}
