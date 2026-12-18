@@ -28,3 +28,7 @@ pnpm --filter @exercises/exo5 test:types
 
 printf "\n${GREEN}exercises/exo6${RESET}\n"
 pnpm --filter @exercises/exo6 test:types
+
+
+printf "\n${GREEN}exercises/exo7${RESET}\n"
+pnpm --filter @exercises/exo7 test:types

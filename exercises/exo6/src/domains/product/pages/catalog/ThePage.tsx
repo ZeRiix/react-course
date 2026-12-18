@@ -6,7 +6,14 @@ export function ThePage() {
 		<main>
 			<h1>Catalogue</h1>
 			<div className="product-list">
-				{products.map((product) => <ProductCard key={product.id} product={product} />)}
+				{products.map(
+					(product) => (
+						<ProductCard 
+							key={product.id} 
+							product={product} 
+						/>
+					),
+				)}
 			</div>
 		</main>
 	);

@@ -33,3 +33,8 @@ chapter: 02-application-architecture
 src: ./chapters/03-navigation/slides.md
 chapter: 03-navigation
 ---
+
+---
+src: ./chapters/04-data-and-shared-state/slides.md
+chapter: 04-data-and-shared-state
+---
