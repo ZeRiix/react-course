@@ -38,3 +38,8 @@ chapter: 03-navigation
 src: ./chapters/04-data-and-shared-state/slides.md
 chapter: 04-data-and-shared-state
 ---
+
+---
+src: ./chapters/05-interfaces-and-quality/slides.md
+chapter: 05-interfaces-and-quality
+---

@@ -71,8 +71,8 @@ intro: Des premiers composants à une application structurée.
   <li>
     <span class="course-toc-list__number">06</span>
     <div>
-      <strong>Interfaces et formulaires</strong>
-      <small>Composer des interfaces et gérer les saisies utilisateur.</small>
+      <strong>Interfaces et qualité applicative</strong>
+      <small>Composer des interfaces, gérer les formulaires et tester l’application.</small>
     </div>
   </li>
 </ol>
