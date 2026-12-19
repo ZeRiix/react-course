@@ -1,0 +1,39 @@
+{
+    "name": "@exercises/exo10",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "test:types": "./.commands/test-types.sh",
+        "test:lint": "./.commands/test-lint.sh",
+        "test:e2e": "playwright test"
+    },
+    "dependencies": {
+        "@preact/signals-react": "3.13.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "@mantine/core": "9.9.1",
+        "@mantine/hooks": "9.9.1",
+        "zod": "4.6.7",
+        "@tanstack/react-router": "1.171.0"
+    },
+    "devDependencies": {
+        "@babel/core": "8.1.8",
+        "@preact/signals-react-transform": "0.8.3",
+        "@rolldown/plugin-babel": "0.3.2",
+        "@types/babel__core": "7.20.5",
+        "@duplojs/code-config": "0.1.0-beta.12",
+        "@types/node": "24.19.5",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "6.3.1",
+        "typescript": "6.0.3",
+        "vite": "8.4.4",
+        "@duplojs/playwright": "0.1.0-beta.12",
+        "@duplojs/lang": "0.1.0-beta.12",
+        "playwright": "1.66.0"
+    },
+    "packageManager": "pnpm@12.3.4+sha512.961aa41fb077da3a04a441d9f8e15ebc0c96da8ef710b2eb67bf9ee7cb0610eabd48f1fd85f51cffe73846785fa0f87c56a3a872a1d893f8446741b5cce45457"
+}

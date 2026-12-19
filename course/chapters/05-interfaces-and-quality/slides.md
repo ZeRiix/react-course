@@ -236,6 +236,10 @@ duration: 30 minutes
 durationLabel: Durée estimée
 ---
 
+<script setup>
+import TheCopyLink from '../../components/TheCopyLink.vue'
+</script>
+
 Réaliser une interface pour créer et consulter des interventions. Chaque intervention comporte une **désignation**, une **durée estimée en minutes**, une **date prévue**, un ou plusieurs **techniciens** et une **description facultative**.
 
 - Construire une interface cohérente avec Mantine et composer le formulaire à partir de ses composants.
@@ -244,3 +248,340 @@ Réaliser une interface pour créer et consulter des interventions. Chaque inter
 - Ajouter les interventions valides à une liste locale et les afficher.
 
 Aucun backend ni store global n'est nécessaire.
+
+<br />
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo9" label="Lien exercice" />
+
+---
+layout: TheoryContentLayout
+kicker: Tests de bout en bout
+title: Les tests de bout en bout
+---
+
+<script setup>
+import TheDocumentation from '../../components/TheDocumentation.vue'
+import playwrightLogo from './assets/playwright.svg'
+import duplojsLogo from './assets/duplojs.svg'
+</script>
+
+<p>Un test E2E reproduit un <strong>parcours utilisateur</strong> pour vérifier le comportement observable de l'application.</p>
+
+<div class="e2e-flow">
+<strong>Scénario de test</strong><span>→</span><strong>Navigateur</strong><span>→</span><strong>Application</strong>
+</div>
+<p class="e2e-flow__caption">Le navigateur exécute les actions et vérifie les résultats dans l'interface.</p>
+
+<div class="e2e-tools">
+<section>
+<h2><img :src="playwrightLogo" alt="" /> Playwright</h2>
+<p>Automatise le navigateur, interagit avec l'interface et vérifie ses comportements.</p>
+<TheDocumentation href="https://playwright.dev/docs/intro" label="Playwright" />
+</section>
+<section>
+<h2><img :src="duplojsLogo" alt="" /> DuploJS Playwright</h2>
+<p>Une surcouche de Playwright pour organiser les pages et composants et utiliser des actions et assertions typées.</p>
+<TheDocumentation href="https://playwright.duplojs.dev/fr/" label="DuploJS Playwright" />
+</section>
+</div>
+
+<!--
+- Un test E2E vérifie le comportement observable de l'application, sans remplacer les tests unitaires.
+- Playwright prend en charge plusieurs navigateurs.
+- Les tests E2E sont généralement plus coûteux à exécuter et à maintenir que les tests unitaires.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Tests de bout en bout
+title: Cibler les éléments de l'interface
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<p>Un <strong>Locator</strong> décrit comment retrouver un ou plusieurs éléments de la page.</p>
+
+<div class="e2e-locators">
+<CodeWindow filename="Extrait HTML">
+
+```html
+<form data-testid="category-form">
+  <label for="designation">Designation</label>
+  <input id="designation" />
+  <button type="submit">Create</button>
+</form>
+<ul data-testid="category-list">
+  <li>Maintenance</li>
+</ul>
+```
+
+</CodeWindow>
+<CodeWindow filename="Locators">
+
+```ts
+const form = page.getByTestId("category-form");
+form.locator("#designation");
+form.getByLabel("Designation");
+form.getByRole("button", { name: "Create" });
+page.getByText("Maintenance");
+```
+
+</CodeWindow>
+</div>
+
+<p class="e2e-locators-caption">CSS · label associé · rôle et nom accessible · texte · identifiant de test</p>
+<br />
+<TheDocumentation href="https://playwright.dev/docs/locators" label="Documentation Locators" />
+
+<!--
+- Un Locator décrit une sélection, pas une référence figée au DOM. La sélection est réévaluée à chaque utilisation.
+- Composer les locators permet de restreindre la recherche à une zone. Certaines opérations exigent un élément unique.
+- Privilégier les sélecteurs sémantiques et les identifiants de test stables aux sélecteurs dépendants de la structure interne du DOM.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Tests de bout en bout
+title: Écrire un test avec Playwright
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+import CategoriesPreview from './components/CategoriesPreview.vue'
+import TheDocumentation from '../../components/TheDocumentation.vue'
+</script>
+
+<div class="e2e-scenario">
+<div>
+<CodeWindow filename="specs/categories.spec.ts">
+
+```ts twoslash
+import { test, expect } from "playwright/test";
+
+test("create a category", async ({ page }) => {
+  await page.goto("http://localhost:3000/categories");
+  const form = page.getByTestId("category-form");
+
+  await form.getByLabel("Designation").fill("Maintenance");
+  await form.getByRole("button", { name: "Create" }).click();
+  await expect(page.getByTestId("category-list"))
+    .toContainText("Maintenance");
+});
+```
+
+</CodeWindow>
+<p class="e2e-scenario-caption"><strong>test</strong> déclare le scénario · <strong>goto</strong> navigue<br /><strong>fill / click</strong> agissent · <strong>expect</strong> vérifie</p>
+<br />
+<TheDocumentation href="https://playwright.dev/docs/writing-tests" label="Documentation Playwright" />
+</div>
+<CategoriesPreview />
+</div>
+
+<!--
+- La fixture `page` pilote une page du navigateur. Par défaut, chaque test dispose d'un contexte navigateur isolé.
+- Les actions attendent que leurs conditions d'exécution soient satisfaites. Les assertions web attendent l'état attendu dans la limite du timeout.
+- Le type `Locator` ne garantit pas que toutes les actions conviennent à l'élément ciblé.
+- Répéter les locators dans de nombreux scénarios augmente le coût de maintenance.
+- Documentation : https://playwright.dev/docs/auto-waiting et https://playwright.dev/docs/test-assertions
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Tests de bout en bout
+title: Structurer les tests
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+</script>
+
+<div class="e2e-architecture">
+<div class="e2e-architecture__explanation">
+<p><strong>Website</strong> : site et contexte de navigation</p>
+<p><strong>Page</strong> : page navigable</p>
+<p><strong>Component</strong> : zone de l'interface</p>
+<p><strong>Spec</strong> : scénario de test</p>
+<div class="e2e-architecture__tree">tests/<br />├─ testClient.ts<br />├─ components/categoryForm.ts<br />├─ pages/categoriesPage.ts<br />└─ specs/categories.spec.ts</div>
+<p>Les locators sont associés à des noms utilisés dans les scénarios.</p>
+</div>
+<div class="e2e-architecture__code">
+
+<CodeWindow filename="components/categoryForm.ts">
+
+```ts twoslash
+import { createComponent } from "@duplojs/playwright";
+
+export const categoryForm = createComponent("categoryForm", {
+  getMainElement: ({ body }) => body.getByTestId("category-form"),
+  getElements: ({ mainElement }) => ({
+    designation: mainElement.getByLabel("Designation"),
+    submit: mainElement.getByRole("button", { name: "Create" }),
+  }),
+});
+```
+
+</CodeWindow>
+<CodeWindow filename="pages/categoriesPage.ts">
+
+```ts twoslash
+// @filename: components/categoryForm.ts
+import { createComponent } from "@duplojs/playwright";
+
+export const categoryForm = createComponent("categoryForm", {
+	getMainElement: ({ body }) => body.getByTestId("category-form"),
+	getElements: ({ mainElement }) => ({
+		designation: mainElement.getByLabel("Designation"),
+		submit: mainElement.getByRole("button", { name: "Create" }),
+	}),
+});
+// @filename: pages/categoriesPage.ts
+// ---cut---
+import { createPage } from "@duplojs/playwright";
+import { categoryForm } from "../components/categoryForm";
+
+export const categoriesPage = createPage("categories", {
+	makePath: () => "/categories",
+	getMainElement: ({ body }) => body.getByTestId("categories-page"),
+	getElements: ({ mainElement }) => ({
+		list: mainElement.getByTestId("category-list"),
+	}),
+	components: [categoryForm],
+});
+```
+
+</CodeWindow>
+</div>
+</div>
+
+<!--
+- Les locators peuvent être réutilisés dans plusieurs scénarios. Une modification de l'interface peut être répercutée dans la déclaration concernée.
+- Les pages et composants peuvent aussi exposer des méthodes réutilisables avec `getMethods`.
+-->
+
+---
+layout: TheoryContentLayout
+kicker: Tests de bout en bout
+title: Écrire un test
+---
+
+<script setup>
+import CodeWindow from '../../components/CodeWindow.vue'
+import CategoriesPreview from './components/CategoriesPreview.vue'
+</script>
+
+<div class="e2e-scenario">
+<div>
+<CodeWindow filename="specs/categories.spec.ts">
+
+```ts twoslash
+// @filename: components/categoryForm.ts
+import { createComponent } from "@duplojs/playwright";
+
+export const categoryForm = createComponent("categoryForm", {
+	getMainElement: ({ body }) => body.getByTestId("category-form"),
+	getElements: ({ mainElement }) => ({
+		designation: mainElement.getByLabel("Designation"),
+		submit: mainElement.getByRole("button", { name: "Create" }),
+	}),
+});
+// @filename: pages/categoriesPage.ts
+import { createPage } from "@duplojs/playwright";
+import { categoryForm } from "../components/categoryForm";
+
+export const categoriesPage = createPage("categories", {
+	makePath: () => "/categories",
+	getMainElement: ({ body }) => body.getByTestId("categories-page"),
+	getElements: ({ mainElement }) => ({
+		list: mainElement.getByTestId("category-list"),
+	}),
+	components: [categoryForm],
+});
+// @filename: testClient.ts
+import { createWebsite, type Website } from "@duplojs/playwright";
+import { test } from "playwright/test";
+
+interface TestFixtures {
+	website: Website;
+}
+
+export const testClient = test.extend<TestFixtures>({
+	async website({ page, context }, use) {
+		const website = createWebsite({
+			playwrightPage: page,
+			playwrightBrowserContext: context,
+			envConfig: {
+				baseUrl: "http://localhost:3000",
+			},
+		});
+
+		await use(website);
+	},
+});
+// @filename: specs/categories.spec.ts
+// ---cut---
+import { Actions, Assertions } from "@duplojs/playwright";
+import { categoriesPage } from "../pages/categoriesPage";
+import { testClient } from "../testClient";
+
+testClient("create a category", async({ website }) => {
+	const page = await website.iNavigateTo(categoriesPage);
+	const form = await page.iWantToSeeComponent("categoryForm");
+
+	await Actions.fill(form, "designation", "Maintenance");
+	await Actions.click(form, "submit");
+	await Assertions.toContainText(page, "list", "Maintenance");
+});
+```
+
+</CodeWindow>
+</div>
+<CategoriesPreview />
+</div>
+
+<!--
+- Une action manipule l'interface. Une assertion vérifie un résultat attendu.
+- Chaque scénario doit être indépendant des autres.
+- Éviter les délais arbitraires avec `waitForTimeout`. Les assertions Playwright attendent l'état attendu dans les limites du timeout configuré.
+- Documentation : https://playwright.dev/docs/test-assertions et https://playwright.duplojs.dev/fr/
+-->
+
+---
+layout: ExerciseLayout
+kicker: Exercice 10
+title: Tester une application
+duration: 30 minutes
+durationLabel: Durée estimée
+---
+
+<script setup>
+import TheCopyLink from '../../components/TheCopyLink.vue'
+</script>
+
+Une application de gestion d'articles fonctionnelle est fournie.
+
+- Structurer et écrire des tests de bout en bout avec Playwright et `@duplojs/playwright`.
+- Choisir parmi les parcours : rechercher et parcourir les articles, consulter un article, créer un article.
+- Envisager les cas nominaux et les cas limites, et réaliser autant de scénarios que possible.
+
+<TheCopyLink href="https://github.com/ZeRiix/react-course/tree/main/exercises/exo10" label="Lien exercice" />
+
+---
+layout: StaticCodeExampleLayout
+kicker: Pour aller plus loin
+title: Ressources et liens
+---
+
+<script setup>
+import CourseResources from './components/CourseResources.vue'
+</script>
+
+<CourseResources />
+
+---
+layout: QuestionLayout
+kicker: Conclusion
+title: Fin du cours
+subtitle: Merci pour votre attention !
+---

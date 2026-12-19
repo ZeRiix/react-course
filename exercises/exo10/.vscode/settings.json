@@ -1,0 +1,27 @@
+{
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit",
+        "source.format.oxc": "always",
+        "source.fixAll.oxc": "always"
+    },
+
+    "[json]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+    },
+    "json.format.enable": false,
+
+    "html.format.enable": false,
+
+    "js/ts.format.enabled": false,
+    "js/ts.experimental.useTsgo": false,
+    "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+    "js/ts.updateImportsOnFileMove.enabled": "prompt",
+
+    "prettier.enable": false,
+}

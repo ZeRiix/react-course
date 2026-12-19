@@ -14,6 +14,7 @@
     "devDependencies": {
         "@duplojs/http": "0.1.0-beta.12",
         "@duplojs/lang": "0.1.0-beta.12",
+        "@duplojs/playwright": "0.1.0-beta.12",
         "@mantine/core": "9.9.1",
         "@mantine/dates": "9.9.1",
         "@mantine/hooks": "9.9.1",
@@ -28,7 +29,8 @@
         "@vue/tsconfig": "0.9.1",
         "dayjs": "1.11.23",
         "patch-package": "8.0.1",
-        "playwright-chromium": "^1.66.0",
+        "playwright": "1.66.0",
+        "playwright-chromium": "1.66.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "sass-embedded": "1.109.0",
